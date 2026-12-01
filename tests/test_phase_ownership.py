@@ -2,17 +2,23 @@ import re
 from itertools import combinations
 from pathlib import Path, PurePosixPath
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_phase_directories_and_files_have_disjoint_owners():
-    rows = re.findall(r"^\| (Phase 1[A-C]) \| (.+) \|$", (ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.M)
+@pytest.mark.parametrize("phase,counts", [(1, [4, 6, 7]), (2, [7, 6, 5])])
+def test_phase_directories_and_files_have_disjoint_owners(phase, counts):
+    rows = re.findall(
+        rf"^\| (Phase {phase}[A-C]) \| (.+) \|$",
+        (ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.M,
+    )
     owners = {
         phase: [PurePosixPath(path) for path in re.findall(r"`([^`]+)`", paths)]
         for phase, paths in rows
     }
-    assert set(owners) == {"Phase 1A", "Phase 1B", "Phase 1C"}
-    assert [len(owners[phase]) for phase in sorted(owners)] == [4, 6, 7]
+    assert set(owners) == {f"Phase {phase}{suffix}" for suffix in "ABC"}
+    assert [len(owners[name]) for name in sorted(owners)] == counts
     for paths in owners.values():
         for path in paths:
             target = ROOT / path

@@ -26,6 +26,9 @@ model_cache/
 qdrant_storage/
 /results/*
 !/results/.gitkeep
+!/results/baselines/
+/results/baselines/*
+!/results/baselines/.gitkeep
 *.tmp
 *.log
 *.swp

@@ -4,6 +4,8 @@ from collections.abc import Callable
 from time import sleep
 from typing import Self
 
+from json import loads
+
 import httpx
 from contextguard.contracts import (
     LLMRequest, LLMResponse, ModelError, ModelErrorCode, ModelOrigin, TokenUsage,
@@ -43,6 +45,38 @@ class OpenAICompatibleLLMProvider:
 
     def complete(self, request: LLMRequest) -> LLMResponse:
         body = request.model_dump(mode="json", exclude_none=True)
+        if request.response_format is not None:
+            body["response_format"] = {"type": request.response_format}
+        return self._parse_response(self._send(body))
+
+    def probe_native_tool_call(self) -> bool:
+        """Ask for a harmless echo tool call and validate its wire format without executing it."""
+        body = {
+            "messages": [{"role": "user", "content": "请调用 probe_echo，参数 text 为 好。"}],
+            "tools": [{
+                "type": "function",
+                "function": {
+                    "name": "probe_echo",
+                    "parameters": {
+                        "type": "object", "properties": {"text": {"type": "string"}},
+                        "required": ["text"], "additionalProperties": False,
+                    },
+                },
+            }],
+            "tool_choice": {"type": "function", "function": {"name": "probe_echo"}},
+        }
+        response = self._send(body)
+        try:
+            calls = response.json()["choices"][0]["message"].get("tool_calls") or []
+            return any(
+                call["type"] == "function" and call["function"]["name"] == "probe_echo"
+                and loads(call["function"]["arguments"]) == {"text": "好"}
+                for call in calls
+            )
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            return False
+
+    def _send(self, body: dict) -> httpx.Response:
         body["model"] = self._settings.model
         for attempt in range(self._settings.max_retries + 1):
             try:
@@ -55,7 +89,7 @@ class OpenAICompatibleLLMProvider:
                 retryable = isinstance(exc, (httpx.NetworkError, httpx.RemoteProtocolError))
             else:
                 if response.is_success:
-                    return self._parse_response(response)
+                    return response
                 error = ModelError(ModelErrorCode.API_STATUS, status_code=response.status_code)
                 retryable = response.status_code in _RETRY_STATUS
             if not retryable or attempt == self._settings.max_retries:

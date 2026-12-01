@@ -23,10 +23,10 @@ flowchart LR
 | `contracts` | 数据契约、错误语义、模块接口 | 已实现 |
 | `models` | OpenAI-compatible 文本补全和离线 Fake LLM | 已实现 |
 | `observability` | 可观察事件的 JSONL 写入与读取 | 已实现 |
-| `knowledge` | SQLite、文档接入、ACL、版本链、快照 | Phase 1A |
-| `retrieval` 与 `baselines` | 基于核准范围的 BM25、Qdrant、Embedding、RRF 和基线 | Phase 1B |
-| `evaluation` 与 `data` | 样本、快照、评测和结果分析 | Phase 1C |
-| `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | 后续阶段 |
+| `knowledge` | SQLite、文档接入、ACL、版本链、快照 | 已实现，Phase 2.0 已接入合成语料 |
+| `retrieval` 与 `baselines` | 基于核准范围的 BM25、Qdrant、Embedding、RRF 和基线 | 已实现，Phase 2.0 已验证真实 BGE 索引 |
+| `evaluation` 与 `data` | 样本、快照、评测和结果分析 | 已实现，Phase 2.0 已连接三种基线 |
+| `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | 公共契约就绪，Phase 2A/2B 实现 |
 | `feedback` | 人工纠错、审批、回归、发布与回退 | 后续阶段 |
 | `app` | FastAPI 和 Streamlit Demo | 后续阶段 |
 
@@ -38,4 +38,4 @@ flowchart LR
 4. Agent 在固定步数内迭代，按需澄清、补检索和确认冲突。正式答案引用支持其结论的合格来源。
 5. Trace 保存步骤结果和标记。反馈流程通过独立审批更新知识，后续回归使用固定快照比较。
 
-SQLite 将保存结构化知识与流程状态。Qdrant 本地模式、BM25 和 BGE 小模型面向 CPU 可运行的方案。向量及关键词索引应以快照标识对齐。完整编排采用项目内的轻量接口。
+集成入口用同一套 SQLite 记录、授权策略和稳定分块供给 BM25 与 Qdrant local。每份快照对应独立的 Qdrant 目录。基线结果通过 `Runner` 投影为统一评测观测。完整编排采用项目内的轻量接口。

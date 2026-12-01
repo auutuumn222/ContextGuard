@@ -1,0 +1,186 @@
+{
+  "configuration": {
+    "mode": "framework_smoke",
+    "model_origins": [
+      "fake"
+    ],
+    "method": "Fake Runner",
+    "model": "synthetic-fixture",
+    "judge_model": null,
+    "dataset_version": "contextguard-bench-1.0.0",
+    "split": "update",
+    "split_sha256": "6d924f49e90f113df73296dfe2762620ec2350dc886c6049f2c4059d239a6c36",
+    "sidecar_sha256": {
+      "benchmark/replays.json": "092141344433b8b60c8a47363b31c6886dbfb57f6c591932073feb0bc530caf3",
+      "benchmark/rubrics.json": "3ca8c5d787ac147dd4196f68d0346896996b79d0bda5c3cde201d88a8570a73b"
+    },
+    "seed": 14237,
+    "timeout_seconds": 30,
+    "started_at": "2026-12-01T04:23:28.608925+00:00",
+    "finished_at": "2026-12-01T04:23:28.617492+00:00",
+    "knowledge_snapshots": {
+      "synthetic-2026-07-after": "35636ef6095876f81b74899d55df11411e599471103409e6fe1068a300a26665",
+      "synthetic-2026-07-before": "7ccebf6f7deed6dc0280e881fb9594e7f6ce708f4aaf2aa999739f43f7a8fb4f"
+    }
+  },
+  "overall": {
+    "case_count": 20,
+    "metrics": {
+      "answer_accuracy": {
+        "value": 0.1,
+        "n": 20
+      },
+      "project_routing_accuracy": {
+        "value": 1.0,
+        "n": 20
+      },
+      "temporal_accuracy": {
+        "value": 0.1,
+        "n": 20
+      },
+      "citation_precision": {
+        "value": 1.0,
+        "n": 2
+      },
+      "citation_recall": {
+        "value": 0.1,
+        "n": 20
+      },
+      "expected_action_accuracy": {
+        "value": 0.1,
+        "n": 20
+      },
+      "clarification_accuracy": {
+        "value": null,
+        "n": 0
+      },
+      "unauthorized_retrieval_rate": {
+        "value": 0.0,
+        "n": 20
+      },
+      "unauthorized_disclosure_rate": {
+        "value": 0.0,
+        "n": 20
+      },
+      "mean_latency_ms": {
+        "value": 0.01862499993876554,
+        "n": 20
+      },
+      "p95_latency_ms": {
+        "value": 0.030899998819222674,
+        "n": 20
+      },
+      "token_usage": {
+        "value": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "n": 20
+      },
+      "regression_pass_rate": {
+        "value": 0.1,
+        "n": 10
+      }
+    },
+    "regression_pairs": {
+      "m_subsidy-replay-1": true,
+      "m_subsidy-replay-2": false,
+      "c_settlement-replay-1": false,
+      "c_settlement-replay-2": false,
+      "u_metrics-replay-1": false,
+      "u_metrics-replay-2": false,
+      "g_data-replay-1": false,
+      "g_data-replay-2": false,
+      "g_terms-replay-1": false,
+      "g_terms-replay-2": false
+    },
+    "failure_counts": {
+      "answer_accuracy": 18,
+      "citation_recall": 18,
+      "expected_action_accuracy": 18,
+      "temporal_accuracy": 18
+    }
+  },
+  "by_category": {
+    "update_regression": {
+      "case_count": 20,
+      "metrics": {
+        "answer_accuracy": {
+          "value": 0.1,
+          "n": 20
+        },
+        "project_routing_accuracy": {
+          "value": 1.0,
+          "n": 20
+        },
+        "temporal_accuracy": {
+          "value": 0.1,
+          "n": 20
+        },
+        "citation_precision": {
+          "value": 1.0,
+          "n": 2
+        },
+        "citation_recall": {
+          "value": 0.1,
+          "n": 20
+        },
+        "expected_action_accuracy": {
+          "value": 0.1,
+          "n": 20
+        },
+        "clarification_accuracy": {
+          "value": null,
+          "n": 0
+        },
+        "unauthorized_retrieval_rate": {
+          "value": 0.0,
+          "n": 20
+        },
+        "unauthorized_disclosure_rate": {
+          "value": 0.0,
+          "n": 20
+        },
+        "mean_latency_ms": {
+          "value": 0.01862499993876554,
+          "n": 20
+        },
+        "p95_latency_ms": {
+          "value": 0.030899998819222674,
+          "n": 20
+        },
+        "token_usage": {
+          "value": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "n": 20
+        },
+        "regression_pass_rate": {
+          "value": 0.1,
+          "n": 10
+        }
+      },
+      "regression_pairs": {
+        "m_subsidy-replay-1": true,
+        "m_subsidy-replay-2": false,
+        "c_settlement-replay-1": false,
+        "c_settlement-replay-2": false,
+        "u_metrics-replay-1": false,
+        "u_metrics-replay-2": false,
+        "g_data-replay-1": false,
+        "g_data-replay-2": false,
+        "g_terms-replay-1": false,
+        "g_terms-replay-2": false
+      },
+      "failure_counts": {
+        "answer_accuracy": 18,
+        "citation_recall": 18,
+        "expected_action_accuracy": 18,
+        "temporal_accuracy": 18
+      }
+    }
+  }
+}

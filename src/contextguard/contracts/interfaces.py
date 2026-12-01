@@ -6,7 +6,9 @@ from typing import Protocol
 from .agent import AgentResponse, QueryRequest
 from .common import Timestamp
 from .evaluation import EvaluationResult, FormalEvaluationInput
-from .knowledge import FeedbackRecord, IngestionRequest, IngestionResult, KnowledgeRecord, UserContext
+from .knowledge import (
+    FeedbackRecord, IngestionRequest, IngestionResult, KnowledgeChunk, KnowledgeRecord, UserContext,
+)
 from .model_io import LLMRequest, LLMResponse, ModelOrigin
 from .retrieval import AuthorizedRetrievalRequest, RetrievalRequest, RetrievalResult
 from .trace import TraceEvent
@@ -29,6 +31,21 @@ class KnowledgeRepository(Protocol):
 class KnowledgeIngestionService(Protocol):
     def ingest(self, request: IngestionRequest) -> IngestionResult:
         """Validate authorization and version chains before atomic publication."""
+        ...
+
+
+class SnapshotIndexRepository(KnowledgeRepository, Protocol):
+    def list_chunks(self, knowledge_id: str, *, snapshot_id: str) -> Sequence[KnowledgeChunk]:
+        """Read canonical chunks for a trusted build; absent/revoked raises RecordNotFound."""
+        ...
+
+
+class SnapshotPublisher(KnowledgeRepository, Protocol):
+    def apply(
+        self, *, operation_id: str, records: Sequence[KnowledgeRecord],
+        expected_snapshot_id: str | None = None, publish_snapshot_id: str | None = None,
+    ) -> IngestionResult:
+        """Publish atomically with optional compare-and-set and an explicit new snapshot ID."""
         ...
 
 

@@ -22,6 +22,7 @@ class LLMRequest(ContractModel):
     messages: tuple[ChatMessage, ...] = Field(min_length=1)
     temperature: float | None = Field(default=None, ge=0, le=2)
     max_completion_tokens: PositiveInt | None = None
+    response_format: Literal["json_object"] | None = None
 
 
 class TokenUsage(ContractModel):

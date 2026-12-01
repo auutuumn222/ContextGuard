@@ -1,5 +1,6 @@
 """Versioned knowledge, caller identity and proposed corrections."""
 
+from dataclasses import dataclass
 from enum import StrEnum
 from typing import Self
 
@@ -18,6 +19,14 @@ class KnowledgeStatus(StrEnum):
     PENDING = "pending"
     SUPERSEDED = "superseded"
     REVOKED = "revoked"
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeChunk:
+    knowledge_id: str
+    chunk_id: str
+    ordinal: int
+    content: str
 
 
 class KnowledgeRecord(ContractModel):

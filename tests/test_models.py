@@ -95,3 +95,25 @@ def test_missing_key_requires_explicit_configuration():
     with pytest.raises(ModelError) as exc:
         LLMSettings.from_env({"CONTEXTGUARD_LLM_MODEL": "test-model"})
     assert exc.value.code is ModelErrorCode.CONFIGURATION
+
+
+def test_json_mode_and_native_probe_wire_contract():
+    def handle(request):
+        body = json.loads(request.content)
+        if "tools" in body:
+            assert body["tool_choice"]["function"]["name"] == "probe_echo"
+            message = {"tool_calls": [{
+                "type": "function", "function": {
+                    "name": "probe_echo", "arguments": json.dumps({"text": "好"}),
+                },
+            }]}
+        else:
+            assert body["response_format"] == {"type": "json_object"}
+            message = {"content": '{"action":"finish"}'}
+        return httpx.Response(200, json={"model": "test-model", "choices": [{"message": message}]})
+
+    with OpenAICompatibleLLMProvider(
+        LLMSettings(model="test-model", api_key=TEST_KEY), transport=httpx.MockTransport(handle),
+    ) as provider:
+        assert provider.complete(REQUEST.model_copy(update={"response_format": "json_object"})).content
+        assert provider.probe_native_tool_call()

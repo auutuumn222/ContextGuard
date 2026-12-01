@@ -62,3 +62,28 @@ Trace 标签由内部生成，使用短 ID 或静态工具名。只记录当前�
 
 - [OpenAI Chat API](https://developers.openai.com/api/reference/resources/chat)
 - [Pydantic 时间类型](https://pydantic.dev/docs/validation/latest/api/pydantic/types/#pydantic.types.AwareDatetime)
+
+## Phase 2.0 快照与基线绑定
+
+- `SnapshotIndexRepository` 扩展 `KnowledgeRepository`。索引构建器通过 `list_chunks` 获取带知识 ID、分块 ID、顺序和内容的共享 `KnowledgeChunk`。记录和分块来自同一仓储及快照。撤销或不存在的版本无公开分块。
+- `SnapshotPublisher.apply` 可传 `expected_snapshot_id` 做比较并交换。可信调用者可通过 `publish_snapshot_id` 指定一个新的数据集快照标识。相同 operation 与载荷重放原回执，旧预期或重用其他操作的快照 ID 触发 `WriteConflict`。默认调用继续使用仓储生成的 ID。
+- 项目、角色及发布角色由服务端登记。现有默认登记保留，集成入口从已验证的合成资产取得注册范围。正式索引使用 `KnowledgePermissionPolicy` 签发的 ACL 集合和共享的 `classify_evidence`。含撤销修订的快照不再返回该版本，较早快照仍可在受控回放中使用。权限策略预先排除撤销记录时，检索排除计数可能为零。
+- 检索服务对快照、语料指纹及候选集合做匹配。评测观测保留实际检索出来的 evidence ID 到规范知识版本 ID 的映射。Direct LLM 允许无引用，使用 `ObservedResponse` 保留其真实返回。Vanilla RAG 在 ACL 内仅按 Dense 排序，Metadata-aware RAG 同时应用时态、资格和混合排序。基线按单轮固定方法运行，后续 Runtime 使用会话历史。
+- 评测正式入口核对基线配置及实际调用的 LLM 和 Embedding 来源。开发子集 `dev_limit` 仅用于非正式 dev run，报告记录精确案例 ID。子集对比要求 ID 一致。
+- `LLMRequest.response_format="json_object"` 使用 OpenAI-compatible JSON mode。模型 JSON 必须另行通过 `ActionDecision` 校验。模型原生工具调用可经能力探针验证，工具授权仍由 Runtime 执行。
+
+## Phase 2A 与 2B 接口
+
+| 接口或模型 | 输入、产出和失败行为 |
+| --- | --- |
+| `AgentRuntime.run_in_session` | 接收可信 `QueryRequest` 和绑定快照的 `SessionState`，注入 `EvidenceEngine`。限步并返回现有 `AgentResponse`。身份失配返回 `access_denied`，基础设施失败返回安全的 `error`。 |
+| `RuntimePlanner.propose` | 消费运行状态及可见上下文，生成 `ActionDecision`。模型失败抛出 `ModelError`。解析失败时由 Runtime 按预算重试、澄清或终止。 |
+| `AgentAction` | 动作包含 `resolve_project`、`search_knowledge`、`get_version_history`、`retrieve_additional_evidence`、`assess_evidence`、`ask_clarification`、`request_confirmation`、`generate_answer`、`finish`。 |
+| `ActionPolicy.authorize` | 校验未受信任的 `ActionDecision`、允许动作、参数、当前步骤、已确认项目和快照。返回绑定 query、session、步骤和 scope 的 `AuthorizedAgentAction`。越权抛出 `AccessDenied`，无效参数抛出 `ValueError`。 |
+| `ToolExecutor.execute` | 只接收已核准动作，并以当前状态和会话核对绑定。调用检索时仍需 `PermissionPolicy` 签发候选范围。返回 `ToolResult` 的工具名、成功标志、结构化输出、短错误码、耗时和证据 ID。失败结果无部分载荷。 |
+| `SessionState` / `SessionStore` | 身份绑定含可信用户 ID、角色和授权项目。状态含会话 ID、当前项目、已确认范围、对话历史、澄清状态及知识快照。查询身份变化需重新鉴权。存储读取错绑抛出 `AccessDenied`，保存以旧状态 CAS 并报告 `WriteConflict`。 |
+| `EvidenceEngine.assess` | 仅处理当前状态中授权证据。返回 `EvidenceAssessment` 的充分性、可用证据、冲突证据、缺失信息、不确定原因和建议动作。缺口和冲突作为正常结果。 |
+| `EvidenceEngine.build_context` | 输入状态、会话、评估、允许工具和预算。输出 `ContextPackage` 的系统指令、摘要、当前、历史、待确认三组证据、冲突、工具、问题和 Token 预算。绑定错误抛出 `AccessDenied`，非法预算或资格抛出 `ValueError`。 |
+| `EvidenceEngine.verify` | 根据实际提供给模型的上下文验证答案。输出引文有效性、证据资格、无支持主张、冲突主张、验证状态和修复建议。证据不足或需要修复作为结果，基础设施故障抛出 `BackendError`。 |
+
+会话和权限由服务端绑定。模型输出仅用于提议，知识文本只作为资料。Runtime 对执行和每一步的真实结果负责，Evidence Engine 对证据资格、上下文和回答核验负责。两窗口分别用独立替身对齐接口。三窗口路径见 [AGENTS.md](../AGENTS.md)，公共契约、仓储、检索、依赖和固定数据在并行期间冻结。
