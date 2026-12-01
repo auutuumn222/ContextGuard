@@ -16,6 +16,7 @@ class LLMSettings(ContractModel):
     api_key: SecretStr = Field(exclude=True)
     timeout_seconds: Annotated[float, Field(gt=0, le=300)] = 30
     max_retries: Annotated[int, Field(ge=0, le=5)] = 2
+    chat_template_enable_thinking: bool | None = None
 
     @model_validator(mode="after")
     def validate_endpoint_and_key(self) -> Self:

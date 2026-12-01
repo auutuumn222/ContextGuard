@@ -6,7 +6,7 @@
 
 ContextGuard 面向同时维护多个项目的产品与运营团队。目标是让每次问答都遵守项目权限、知识生效时间与版本规则，并把实际支持结论的证据带回给用户。
 
-当前已完成 Phase 2.0 基础集成。合成知识可发布到 SQLite、建真实 BGE/Qdrant 索引，并由统一评测器调用三种基线。Agent Runtime 和 Evidence Engine 进入下一轮并行开发。
+当前已完成 Phase 2.4 Agent Harness 集成。CLI 支持多轮澄清恢复、项目切换和带引用回答。统一实验入口支持三个基线与 ContextGuard Agent。反馈发布和 Web UI 进入 Phase 3 并行开发。
 
 ## 本地验证
 
@@ -22,7 +22,7 @@ uv run --locked pytest
 
 ## 真实模型配置
 
-需要真实调用时，复制 `.env.example` 为 `.env`，填写 `CONTEXTGUARD_LLM_MODEL` 和 `CONTEXTGUARD_LLM_API_KEY`。其他配置项见模板。模型和 API Key 由实际供应商提供。若在 shell 中已设置这些变量，可直接通过 Python 启动。
+需要真实调用时，复制 `.env.example` 为本地 `.env` 并填写 ModelScope API Key。V1 固定使用 ModelScope `https://api-inference.modelscope.cn/v1`、`Qwen/Qwen3.5-35B-A3B`、非流式、`CONTEXTGUARD_LLM_CHAT_TEMPLATE_ENABLE_THINKING=false`。CLI 用 JSON 动作，兼容纯文本 JSON。检索使用 CPU BGE。
 
 ```powershell
 uv run --locked --env-file .env python
@@ -61,9 +61,30 @@ python -m uv run --locked --extra retrieval --extra embedding --env-file .env py
 python -m uv run --locked --extra retrieval --extra embedding --env-file .env python scripts/integration.py smoke --output results/live-dev-smoke-1
 ```
 
+## Windows 启动完整 Agent
+
+在仓库根目录运行。第一次启动会导入两个固定合成快照并构建索引。每个同时运行的进程使用不同的 `--workspace`。
+
+```powershell
+$env:PYTHONPATH = Join-Path $PWD '.phase0-tools'
+$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
+$env:PYTHONIOENCODING = 'utf-8'
+python -m uv sync --locked --extra retrieval --extra embedding --extra web
+python -m uv run --locked --extra retrieval --extra embedding --extra web --env-file .env python scripts/run_agent.py --identity manager --workspace results/demo-live
+```
+
+离线试用显式加 `--offline`，可以省略 `--env-file .env`。离线模式使用 Fake LLM、真实 BGE 和 Qdrant。已缓存模型时可设置 `HF_HUB_OFFLINE=1`。
+
+可输入「补贴是多少钱？」后说明「商家增长项目的单店首单补贴」，继续问「那同一项补贴可申报的履约窗口是多少天？」。也可输入「切换到用户增长项目，首购券面额是多少？」或「商家增长项目在 2026-05-15 当时的近期开店履约门槛是多少单？」。
+
+`/project <ID>` 切换受权项目，`/snapshot <ID>` 切换快照，`/asof <带时区时间>` 设置业务时点，`/reset` 创建新会话，`/quit` 退出。结果显示状态、引用、Token Usage、耗时和脱敏 Trace 摘要。
+
+四方法小规模开发 Pilot 使用 `scripts/experiments/run_baselines.py --run-id <ID> --output results/baselines/<ID> --pilot-case <开发题ID> --max-requests <剩余额度>`，前缀与真实 CLI 相同。续跑传 `--resume` 并复用相同配置。独立 Smoke 使用 `scripts/run_agent.py --smoke <文件>`，可用 `--prior-smoke <已完成记录>` 延续已用次数。
+
 ## 开发入口
 
 - [AGENTS.md](AGENTS.md) 说明并行阶段的文件归属和冻结约定。
 - [总体架构](docs/architecture.md)、[数据契约](docs/contracts.md) 和 [路线图](docs/roadmap.md) 说明各模块如何衔接。
 - [Phase 0 验收记录](docs/phase0_report.md) 和 [开发日志](docs/development_log.md) 记录本阶段的实际验证和设计决策。
 - [Phase 2.0 集成验收](docs/phase2_integration.md) 记录真实索引、基线冒烟与下一轮冻结边界。
+- [Phase 2.4 Agent Harness 验收](docs/phase2_4_agent_integration.md) 记录实际联测、评分校准和 Phase 3 边界。

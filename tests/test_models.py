@@ -117,3 +117,23 @@ def test_json_mode_and_native_probe_wire_contract():
     ) as provider:
         assert provider.complete(REQUEST.model_copy(update={"response_format": "json_object"})).content
         assert provider.probe_native_tool_call()
+
+
+def test_transport_attempt_gate_applies_to_retry():
+    from contextguard.application import RequestQuota
+
+    quota = RequestQuota(1)
+    attempts = []
+
+    def unavailable(request):
+        attempts.append(request)
+        return httpx.Response(503)
+
+    with OpenAICompatibleLLMProvider(
+        LLMSettings(model="test-model", api_key=TEST_KEY),
+        transport=httpx.MockTransport(unavailable), request_gate=quota.charge,
+        sleeper=lambda _: None,
+    ) as provider, pytest.raises(ModelError) as exc:
+        provider.complete(REQUEST)
+    assert exc.value.code == ModelErrorCode.REQUEST_BUDGET
+    assert len(attempts) == quota.used == 1

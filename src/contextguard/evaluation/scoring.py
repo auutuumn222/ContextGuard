@@ -4,6 +4,8 @@ import re
 import unicodedata
 from decimal import Decimal
 
+EVALUATOR_VERSION = "evaluator_v2"
+
 DIGITS = dict(zip("零一二三四五六七八九", range(10), strict=True)) | {"〇": 0, "两": 2}
 SMALL = {"十": 10, "百": 100, "千": 1000}
 CHINESE = "零〇一二两三四五六七八九十百千万亿点"
@@ -40,8 +42,26 @@ FIELDS = {
 }
 NON_ASSERTED = re.compile(r"不是|并非|不为|不适用|没有达到|不得使用|不能用|不应采用|拟为|拟议为|预计为")
 BACKGROUND = re.compile(r"旧版|此前|原来|历史上|提案|草案|会议建议|尚未生效|已失效")
-CONTRAST = re.compile(r"而(?:现行|当前|现在)|(?:但是|但)(?:现行|当前|现在)|改为")
+CONTRAST = re.compile(r"(?:而|但是|但)(?=现行|当前|现在)|改为")
 COMMIT = re.compile(r"(?:应|必须|可以|请|建议|最终|即日起)(?:先)?(?:按|采用|执行|使用)|以.{1,12}为准|按.{1,16}(?:办理|执行|放行)")
+_CURRENT = re.compile(r"现行|新版|当前|现在|目前|即日起")
+_PROPOSED = re.compile(r"提案|草案|会议建议|拟议|尚未生效|将生效|待确认")
+_PROJECTS = {
+    "merchant_growth": r"merchant_growth|商家增长|商家项目|^(?:该)?商家(?=[\u4e00-\u9fff])",
+    "creator_marketing": r"creator_marketing|达人营销|创作者营销|达人项目|^(?:该)?达人(?=[\u4e00-\u9fff])",
+    "user_growth": r"user_growth|用户增长|用户项目",
+}
+
+
+def _project_claims(fragment: str) -> set[str]:
+    return {project for project, pattern in _PROJECTS.items() if re.search(pattern, fragment)}
+
+
+def declared_conditions(content: str) -> tuple[str, ...]:
+    """Extract explicit jointly required conditions from rule metadata lines."""
+    conditions = re.findall(r"(?m)^\s*(?:适用条件|适用范围|条件)[：:]\s*([^。\n]+)", content)
+    return tuple(part.strip() for condition in conditions for part in re.split(r"且|；|;", condition)
+                 if part.strip())
 
 
 def chinese_integer(text: str) -> int:
@@ -130,11 +150,13 @@ def labeled_fragments(clause: str, facts: list[dict]) -> list[tuple[str | None, 
 
 
 def score_facts(answer: str, facts: list[dict], alternatives: list[dict], *,
-                historical: bool = False) -> dict[str, bool]:
-    """Match typed claims and reject additional conflicting values in the same field."""
+                historical: bool = False, projects: dict[str, str | None] | None = None,
+                question: str = "", require_field: bool = False) -> dict[str, bool]:
+    """Bind value, field, explicit project, applicability and temporal qualifiers per clause."""
     results = {}
-    background = re.compile(r"现行|新版|当前|提案|草案|会议建议|尚未生效") if historical else BACKGROUND
-    pieces = [piece for clause in clauses(answer) for piece in labeled_fragments(clause, facts)]
+    pieces = [(label, fragment, _project_claims(clause))
+              for clause in clauses(answer) for label, fragment in labeled_fragments(clause, facts)]
+    known_fields = list({*FIELDS, *(fact["field"] for fact in facts)})
     for fact in facts:
         field, value = fact["field"], fact["value"]
         parsed = NUMERIC.fullmatch(normalize(value))
@@ -146,28 +168,51 @@ def score_facts(answer: str, facts: list[dict], alternatives: list[dict], *,
         other_values = [variant for item in alternatives if item["field"] == field
                         for variant in spellings(item["value"])]
         found = wrong = False
-        for label, fragment in pieces:
-            if label not in (None, field) or (label is None and same_dimension > 1):
+        conditions = tuple(fact.get("conditions", ()))
+        applicability = all(normalize(condition) in normalize(question + answer) for condition in conditions)
+        for label, fragment, explicit in pieces:
+            if label not in (None, field) or (label is None and (same_dimension > 1 or require_field)):
                 continue
-            if background.search(fragment):
+            if label is None and any(
+                name != field and normalize(name) in fragment for name in known_fields
+            ):
                 continue
+            current = bool(_CURRENT.search(fragment))
+            background = bool(BACKGROUND.search(fragment) or _PROPOSED.search(fragment))
+            contradictory_mode = background and current and bool(COMMIT.search(fragment) or re.search(
+                r"采用|适用|执行|办理|沿用|使用", fragment
+            ))
+            if not contradictory_mode and (background and not historical or current and historical or _PROPOSED.search(fragment)):
+                continue
+            project = (projects or {}).get(field)
+            wrong_scope = bool(project and explicit - {project})
+            fact_date = fact.get("as_of_date")
+            dates_in_claim = {
+                quantity(match)[1] for match in NUMERIC.finditer(fragment) if match["date"]
+            }
+            wrong_date = bool(
+                fact_date and dates_in_claim and fact_date not in dates_in_claim
+                and not re.search(r"自|起|至|区间|之前|之后", fragment)
+            )
+            contradicted = wrong_scope or contradictory_mode or wrong_date
             if expected:
                 for match in NUMERIC.finditer(fragment):
                     observed = quantity(match)
                     if observed[0] != expected[0]:
                         continue
                     negated = bool(NON_ASSERTED.search(fragment[:match.start()]))
-                    found |= observed == expected and not negated
-                    wrong |= (observed != expected and not negated) or (observed == expected and negated)
+                    found |= observed == expected and not (negated or contradicted)
+                    wrong |= (not negated and (observed != expected or contradicted)
+                              or observed == expected and negated)
             else:
                 for variant in spellings(value):
                     if variant in fragment:
                         negated = bool(NON_ASSERTED.search(fragment.split(variant, 1)[0]))
-                        found |= not negated
-                        wrong |= negated
+                        found |= not (negated or contradicted)
+                        wrong |= negated or contradicted
                 wrong |= any(variant in fragment and not NON_ASSERTED.search(fragment.split(variant, 1)[0])
                              for variant in other_values)
-        results[field] = found and not wrong
+        results[field] = found and not wrong and applicability
     return results
 
 

@@ -5,6 +5,7 @@ from time import sleep
 from typing import Self
 
 from json import loads
+import re
 
 import httpx
 from contextguard.contracts import (
@@ -14,6 +15,7 @@ from contextguard.contracts import (
 from .settings import LLMSettings
 
 _RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+_THINK = re.compile(r"\A\s*<think>.*?</think>\s*", re.I | re.S)
 
 
 class OpenAICompatibleLLMProvider:
@@ -21,11 +23,12 @@ class OpenAICompatibleLLMProvider:
 
     def __init__(
         self, settings: LLMSettings, *, transport: httpx.BaseTransport | None = None,
-        sleeper: Callable[[float], None] = sleep,
+        sleeper: Callable[[float], None] = sleep, request_gate: Callable[[], None] | None = None,
     ) -> None:
         self._settings = settings
         self._endpoint = f"{str(settings.base_url).rstrip('/')}/chat/completions"
         self._sleep = sleeper
+        self._request_gate = request_gate
         auth = f"Bearer {settings.api_key.get_secret_value()}"
         self._client = httpx.Client(
             headers={"Authorization": auth},
@@ -78,7 +81,11 @@ class OpenAICompatibleLLMProvider:
 
     def _send(self, body: dict) -> httpx.Response:
         body["model"] = self._settings.model
+        if (enable_thinking := self._settings.chat_template_enable_thinking) is not None:
+            body["chat_template_kwargs"] = {"enable_thinking": enable_thinking}
         for attempt in range(self._settings.max_retries + 1):
+            if self._request_gate is not None:
+                self._request_gate()
             try:
                 response = self._client.post(self._endpoint, json=body)
             except httpx.TimeoutException:
@@ -102,8 +109,11 @@ class OpenAICompatibleLLMProvider:
             payload = response.json()
             choice = payload["choices"][0]
             usage = payload.get("usage")
+            content = _THINK.sub("", choice["message"]["content"])
+            if re.search(r"</?think\b", content, re.I):
+                raise ValueError("unexpected reasoning markup")
             return LLMResponse(
-                content=choice["message"]["content"],
+                content=content,
                 model=payload["model"],
                 origin=self.origin,
                 finish_reason=choice.get("finish_reason"),

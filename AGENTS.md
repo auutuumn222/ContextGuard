@@ -10,7 +10,7 @@
 | Phase 1B | `src/contextguard/retrieval/`、`baselines/`、`tests/retrieval/`、`tests/baselines/`、`scripts/retrieval/`、`docs/phase1b_retrieval.md` |
 | Phase 1C | `data/raw/`、`data/knowledge/`、`data/benchmark/`、`src/contextguard/evaluation/`、`tests/evaluation/`、`scripts/evaluation/`、`docs/phase1c_evaluation.md` |
 
-## 当前并行归属（Phase 2）
+## 历史归属（Phase 2，已集成）
 
 | 阶段 | 可写路径 |
 | --- | --- |
@@ -18,9 +18,18 @@
 | Phase 2B | `src/contextguard/harness/evidence/`、`src/contextguard/harness/context/`、`prompts/evidence/`、`tests/evidence/`、`scripts/evidence/`、`docs/phase2b_evidence.md` |
 | Phase 2C | `src/contextguard/evaluation/integration/`、`scripts/experiments/`、`tests/experiment_integration/`、`results/baselines/`、`docs/phase2c_baselines.md` |
 
+## 当前并行归属（Phase 3）
+
+| 阶段 | 可写路径 |
+| --- | --- |
+| Phase 3A | `src/contextguard/feedback/`、`tests/feedback/`、`scripts/feedback/`、`results/regression/`、`docs/phase3a_feedback.md` |
+| Phase 3B | `app/`、`tests/app/`、`scripts/web/`、`docs/phase3b_web.md` |
+
 并行期间冻结公共契约、`pyproject.toml`、`uv.lock`、`AGENTS.md`、基础知识仓储和检索模块、模型、公共评测框架与固定数据。各窗口仅修改其归属路径。需要变更公共文件时，在所属阶段文档中记录动机、兼容影响、拟议变更和测试计划，交由集成阶段处理。
 
 Runtime 与 Evidence Engine 通过公共 Protocol 和依赖注入组合。双方测试可各自注入替身，禁止直接导入对方尚未完成的实现。
+
+Phase 3 并行期间同时冻结 `application.py`、Runtime 与 Evidence Engine。3A 通过治理、快照发布契约开发，3B 通过 Web 服务契约开发，可显式注入 Fake Governance Service。二者使用独立 SQLite、索引和输出路径。各进程不得打开相同的 Qdrant local 目录。
 
 ## 工程约定
 

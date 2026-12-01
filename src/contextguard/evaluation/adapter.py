@@ -33,6 +33,7 @@ class Observation(ContractModel):
     resolved_project_ids: frozenset[NonBlank] | None = None
     retrieval_steps: tuple[tuple[NonBlank, ...], ...] | None = None
     evidence_map: dict[NonBlank, NonBlank] = Field(default_factory=dict)
+    evidence_excerpts: dict[NonBlank, NonBlank] = Field(default_factory=dict)
     token_usage: TokenUsage | None = None
     model_origins: frozenset[ModelOrigin] = frozenset()
     error_code: Literal["timeout", "model_error", "backend_error"] | None = None
@@ -72,6 +73,7 @@ class JudgeVerdict(ContractModel):
     correct: bool
     reason: NonBlank = Field(max_length=500)
     model_origins: frozenset[ModelOrigin]
+    token_usage: TokenUsage | None = None
 
 
 class Judge(Protocol):

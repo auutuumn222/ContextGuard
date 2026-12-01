@@ -26,7 +26,7 @@ flowchart LR
 | `knowledge` | SQLite、文档接入、ACL、版本链、快照 | 已实现，Phase 2.0 已接入合成语料 |
 | `retrieval` 与 `baselines` | 基于核准范围的 BM25、Qdrant、Embedding、RRF 和基线 | 已实现，Phase 2.0 已验证真实 BGE 索引 |
 | `evaluation` 与 `data` | 样本、快照、评测和结果分析 | 已实现，Phase 2.0 已连接三种基线 |
-| `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | 公共契约就绪，Phase 2A/2B 实现 |
+| `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | Phase 2.4 已接入完整 Runtime 和 Evidence Engine |
 | `feedback` | 人工纠错、审批、回归、发布与回退 | 后续阶段 |
 | `app` | FastAPI 和 Streamlit Demo | 后续阶段 |
 
@@ -39,3 +39,11 @@ flowchart LR
 5. Trace 保存步骤结果和标记。反馈流程通过独立审批更新知识，后续回归使用固定快照比较。
 
 集成入口用同一套 SQLite 记录、授权策略和稳定分块供给 BM25 与 Qdrant local。每份快照对应独立的 Qdrant 目录。基线结果通过 `Runner` 投影为统一评测观测。完整编排采用项目内的轻量接口。
+
+## Phase 2.4 组合与生命周期
+
+`create_application` 打开 SQLite 知识快照、按快照校验或创建 Qdrant、建立中文 BM25 及 RRF Hybrid，注入 `KnowledgeAgentRuntime`、`GovernedEvidenceEngine`、Tool Registry、会话与 Trace。入口服务构造可信身份。资源由同一进程持有，退出时先等待 Runtime 工作线程，再关闭索引与 HTTP 客户端。
+
+模型从允许集合提议动作，Runtime 校验约束再执行。检索使用绑定快照、项目和角色 ACL 的候选集。Evidence Engine 复核真实分块，评估充分性及冲突，构建签发的上下文。Runtime 将实际签发消息交给模型，再用同一个上下文核验候选答案。补检、澄清、确认、修复和结束由当前状态及运行预算决定。
+
+评测端投影三种基线和完整 Harness 的返回。动作、冲突判断、生成、修复和核验共用模型预算。端到端、检索、模型和编排耗时分开报告。Phase 3 的 FastAPI 接收可信身份后调用公共服务，Streamlit 通过 API 读取业务状态和脱敏资料。

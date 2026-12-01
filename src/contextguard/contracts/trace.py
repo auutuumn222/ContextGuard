@@ -40,6 +40,7 @@ class TraceMetadata(ContractModel):
     token_usage: TokenUsage | None = None
     model_origin: ModelOrigin | None = None
     error_code: TraceErrorCode | ModelErrorCode | None = None
+    http_status: int | None = Field(default=None, ge=100, le=599)
 
 
 class TraceEvent(ContractModel):

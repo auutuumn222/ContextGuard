@@ -5,12 +5,13 @@ from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
 
-from contextguard.contracts import EvaluationResult, ModelError, ModelOrigin, QueryRequest, ResponseStatus
+from contextguard.contracts import EvaluationResult, ModelError, ModelOrigin, QueryRequest, ResponseStatus, TokenUsage
 
 from .adapter import Judge, JudgeInput, Observation, ObservedResponse, Runner
 from .dataset import Dataset
 from .metrics import METRICS, score
 from .report import aggregate, persist
+from .scoring import EVALUATOR_VERSION
 
 
 class FakeProvenanceError(ValueError):
@@ -71,11 +72,14 @@ def run_evaluation(dataset: Dataset, runner: Runner, *, split: str, output: Path
                                 "source": "human", "response_sha256": fingerprint}
                 elif judge:
                     evidence = tuple(records[kid] for kid in sorted(case.expected_evidence_ids))
+                    judge_started = perf_counter()
                     verdict = judge.assess(JudgeInput(case=case, response=observed.response, evidence=evidence))
                     origins.update(verdict.model_origins)
                     check_origins(formal, origins)
                     decision = {"correct": verdict.correct, "reason": verdict.reason, "source": "judge",
-                                "response_sha256": fingerprint}
+                                "response_sha256": fingerprint,
+                                "latency_ms": (perf_counter() - judge_started) * 1000,
+                                "token_usage": verdict.token_usage.model_dump() if verdict.token_usage else None}
                 else:
                     error = "judge_unconfigured"
             except FakeProvenanceError:
@@ -112,6 +116,7 @@ def run_evaluation(dataset: Dataset, runner: Runner, *, split: str, output: Path
         mode = "formal"
     config = {
         "mode": mode, "model_origins": sorted(origins), "method": method, "model": model,
+        "evaluator_version": EVALUATOR_VERSION,
         "judge_model": judge_model, "dataset_version": dataset.snapshots.version, "split": split,
         "split_sha256": dataset.manifest["files"][split]["sha256"],
         "sidecar_sha256": dataset.manifest["sidecar_sha256"],
@@ -129,6 +134,15 @@ def run_evaluation(dataset: Dataset, runner: Runner, *, split: str, output: Path
         "by_category": {name: aggregate(items, dataset.replays["replays"])
                         for name, items in sorted(by_category.items())},
     }
+    judge_calls = [row["review"] for row in rows if row["review"] and row["review"]["source"] == "judge"]
+    if judge is not None:
+        usages = [call["token_usage"] for call in judge_calls if call["token_usage"] is not None]
+        summary["judge_usage"] = {
+            "completed_calls": len(judge_calls), "calls_reporting_usage": len(usages),
+            "latency_ms": sum(call["latency_ms"] for call in judge_calls),
+            "tokens": {field: sum(usage[field] for usage in usages) for field in TokenUsage.model_fields}
+            if usages else None,
+        }
     persist(output, summary, rows)
     return summary
 

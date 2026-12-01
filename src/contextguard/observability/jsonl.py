@@ -27,19 +27,17 @@ class JSONLTraceRecorder:
     def read(self) -> Iterator[TraceEvent]:
         """Read stored events. Missing files are empty; corrupt lines raise BackendError."""
         try:
-            stream = self.path.open("rb")
+            with self._lock:
+                with self.path.open("rb") as stream:
+                    snapshot = stream.readlines()
         except FileNotFoundError:
             return
         except OSError:
-            raise BackendError("unable to open trace") from None
-        try:
-            with stream:
-                for number, line in enumerate(stream, start=1):
-                    try:
-                        if not line.endswith(b"\n"):
-                            raise ValueError("incomplete line")
-                        yield TraceEvent.model_validate_json(line)
-                    except ValueError:
-                        raise BackendError(f"invalid trace event at line {number}") from None
-        except OSError:
             raise BackendError("unable to read trace") from None
+        for number, line in enumerate(snapshot, start=1):
+            try:
+                if not line.endswith(b"\n"):
+                    raise ValueError("incomplete line")
+                yield TraceEvent.model_validate_json(line)
+            except ValueError:
+                raise BackendError(f"invalid trace event at line {number}") from None

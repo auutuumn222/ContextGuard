@@ -7,7 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("phase,counts", [(1, [4, 6, 7]), (2, [7, 6, 5])])
+@pytest.mark.parametrize("phase,counts", [(1, [4, 6, 7]), (2, [7, 6, 5]), (3, [5, 4])])
 def test_phase_directories_and_files_have_disjoint_owners(phase, counts):
     rows = re.findall(
         rf"^\| (Phase {phase}[A-C]) \| (.+) \|$",
@@ -17,7 +17,7 @@ def test_phase_directories_and_files_have_disjoint_owners(phase, counts):
         phase: [PurePosixPath(path) for path in re.findall(r"`([^`]+)`", paths)]
         for phase, paths in rows
     }
-    assert set(owners) == {f"Phase {phase}{suffix}" for suffix in "ABC"}
+    assert set(owners) == {f"Phase {phase}{suffix}" for suffix in "ABC"[:len(counts)]}
     assert [len(owners[name]) for name in sorted(owners)] == counts
     for paths in owners.values():
         for path in paths:

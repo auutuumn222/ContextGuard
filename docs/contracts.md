@@ -87,3 +87,26 @@ Trace 标签由内部生成，使用短 ID 或静态工具名。只记录当前�
 | `EvidenceEngine.verify` | 根据实际提供给模型的上下文验证答案。输出引文有效性、证据资格、无支持主张、冲突主张、验证状态和修复建议。证据不足或需要修复作为结果，基础设施故障抛出 `BackendError`。 |
 
 会话和权限由服务端绑定。模型输出仅用于提议，知识文本只作为资料。Runtime 对执行和每一步的真实结果负责，Evidence Engine 对证据资格、上下文和回答核验负责。两窗口分别用独立替身对齐接口。三窗口路径见 [AGENTS.md](../AGENTS.md)，公共契约、仓储、检索、依赖和固定数据在并行期间冻结。
+
+## Phase 2.4 应用与评测边界
+
+- `create_application` 持有知识快照、索引、模型和 Runtime。`run(request, snapshot_id)` 接受可信身份，`ask` 支持合成 Demo 中带完整年月日的问题。评测沿用 `QueryRequest.as_of`，澄清续答使用待恢复任务的原时点。切换项目或快照时重新取得证据。
+- JSON mode 和纯文本 JSON 使用同一 Schema、ActionPolicy、ACL 和预算。兼容 API 拒绝 JSON 格式后的纯文本回退另计请求。辅助模型计入同一轮模型和 Token 预算。Trace 记录可观察动作、证据 ID、上下文预算、核验结论、使用量和必要的 HTTP 状态码。
+- `Observation.evidence_excerpts` 来自实际提供给被测模型的授权片段。同一 Observation 保留检索步、规范知识映射和来源。`evaluator_v2` 区分证据 ID 命中、引用真实、引用资格和分块支持度。缺少片段或开放语义时支持度记为未确定。Judge 的已观测用量单列。
+
+## Phase 3 治理与应用服务
+
+`GovernanceService` 扩展 `FeedbackService`，支持将纠错、原答复、Trace、知识版本和支持材料关联到待审批变更。普通用户提交反馈受会话和项目 ACL 约束，只能形成提议。审核与发布需要服务器配置的审批者和发布者权限。状态冲突抛出 `WriteConflict`，越权抛出 `AccessDenied`，不存在或不可见的资源按 `RecordNotFound` 处理。
+
+`SnapshotReleaseService.prepare` 在批准后准备尚未上线的 SQLite 候选快照及 Dense、Sparse 索引，绑定旧快照、新快照、分块指纹和 Embedding 指纹。独立回归必须成功。`activate` 再验证所有绑定，以比较交换更新服务使用的指针并写入审计。失败保留旧指针，候选对普通用户不可见。`rollback` 比较当前指针并恢复上一套已验收的快照和索引。审计含操作者、动作、原快照、新快照和回归结果的可追踪标识。
+
+| `WebApplicationService` 调用 | 权限 |
+| --- | --- |
+| 模拟身份目录、项目列表、创建会话 | 模拟身份由服务端登记，项目列表按已认证身份裁剪，创建会话验证项目与快照可见性。 |
+| 提交问题、回答澄清、读取回答 | 要求会话所有者权限，服务端复核角色和项目，澄清恢复原任务时点。 |
+| 读取 Evidence 与 Trace | 验证会话及 Trace 归属，复核当前权限和对应快照。Trace 脱敏，证据无法访问时按不可见处理。 |
+| 知识列表与版本历史 | 按角色、项目、快照、版本及资源可见性过滤。审计快照由授权管理角色访问。 |
+| 反馈、待审批变更及更新记录 | 可见会话允许提交，查看审批和更新须具备相应项目和治理权限。 |
+| 回归及评测报告 | 回归需授权治理身份，评测报告只返回授权且已发布的内容。 |
+
+FastAPI 将身份解析为可信 `UserContext`。Streamlit 只通过授权服务调用核心功能。Phase 3B 可用明确标记的 Fake Governance Service 独立测试 UI。生产未接入治理时返回明确不可用状态。

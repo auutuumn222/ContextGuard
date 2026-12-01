@@ -29,6 +29,9 @@ qdrant_storage/
 !/results/baselines/
 /results/baselines/*
 !/results/baselines/.gitkeep
+!/results/regression/
+/results/regression/*
+!/results/regression/.gitkeep
 *.tmp
 *.log
 *.swp

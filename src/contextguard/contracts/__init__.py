@@ -28,8 +28,14 @@ from .runtime import (
     RuntimePlanner, SessionState, SessionStore, ToolErrorCode, ToolExecutor, ToolResult, VerificationStatus,
 )
 from .trace import TraceErrorCode, TraceEvent, TraceEventType, TraceMetadata, TraceSummary
+from .services import (
+    DemoIdentity, GovernanceService, PreparedSnapshot, PublicationRecord, PublicationStatus,
+    SnapshotReleaseService, WebApplicationService,
+)
 
 __all__ = [
+    "DemoIdentity", "GovernanceService", "PreparedSnapshot", "PublicationRecord", "PublicationStatus",
+    "SnapshotReleaseService", "WebApplicationService",
     "ActionDecision", "ActionPolicy", "AgentAction", "AgentRuntime", "AnswerVerification", "AuthorizedAgentAction",
     "ClarificationState", "ContextPackage", "ContextTokenBudget", "EvidenceAssessment", "EvidenceEngine",
     "RuntimePlanner", "SessionState", "SessionStore", "ToolErrorCode", "ToolExecutor", "ToolResult", "VerificationStatus",

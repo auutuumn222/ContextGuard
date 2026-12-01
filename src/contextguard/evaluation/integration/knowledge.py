@@ -1,9 +1,9 @@
 """Publish verified benchmark snapshots into an isolated SQLite repository."""
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
-from contextguard.contracts import BackendError, IngestionRequest, KnowledgeRecord, UserContext
+from contextguard.contracts import BackendError, BenchmarkCase, IngestionRequest, KnowledgeRecord, UserContext
 from contextguard.evaluation import Dataset
 from contextguard.knowledge import (
     DocumentIngestionService, KnowledgeAccessRules, KnowledgePermissionPolicy,
@@ -13,11 +13,14 @@ from contextguard.retrieval import SnapshotCorpus
 
 
 class BenchmarkKnowledge:
-    def __init__(self, dataset: Dataset, workdir: Path) -> None:
+    def __init__(self, dataset: Dataset, workdir: Path, *,
+                 cases: Iterable[BenchmarkCase] | None = None) -> None:
         workspace = workdir.resolve()
         if workspace.is_relative_to(dataset.root.resolve()):
             raise ValueError("runtime workspace must be outside the fixed dataset tree")
-        validated = dataset.validate()
+        if cases is None:
+            validated = dataset.validate()
+            cases = (case for split in validated["cases"] for case in dataset.load(split))
         self.dataset = dataset
         self.workdir = workspace
         self.expected = {key: dataset.snapshots.load(key) for key in dataset.snapshots.snapshot_ids}
@@ -25,11 +28,7 @@ class BenchmarkKnowledge:
         projects = frozenset(record.project_id for record in records if record.project_id)
         publisher = "synthetic_dataset_publisher"
         roles = frozenset(role for record in records for role in record.allowed_roles)
-        roles |= frozenset(
-            case.user_context.role
-            for split in validated["cases"]
-            for case in dataset.load(split)
-        )
+        roles |= frozenset(case.user_context.role for case in cases)
         rules = KnowledgeAccessRules(
             projects=projects, roles=roles | {publisher},
             project_publishers={publisher}, global_publishers={publisher},

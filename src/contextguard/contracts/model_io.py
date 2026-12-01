@@ -46,6 +46,7 @@ class ModelErrorCode(StrEnum):
     API_STATUS = "api_status"
     INVALID_RESPONSE = "invalid_response"
     FAKE_EXHAUSTED = "fake_exhausted"
+    REQUEST_BUDGET = "request_budget_exhausted"
 
 
 class ModelError(ContextGuardError):

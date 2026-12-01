@@ -81,7 +81,7 @@ def compare(directories: list[Path]) -> dict:
     runs = [json.loads((path / "summary.json").read_text(encoding="utf-8")) for path in directories]
     baseline = runs[0]
     keys = ("dataset_version", "split", "split_sha256", "sidecar_sha256", "knowledge_snapshots",
-            "mode", "case_ids")
+            "mode", "case_ids", "evaluator_version")
     for run in runs[1:]:
         if any(run["configuration"].get(key) != baseline["configuration"].get(key) for key in keys):
             raise ValueError("runs must share split, exact assets, snapshots and provenance mode")
