@@ -1,0 +1,167 @@
+{
+  "case_ids": [
+    "CG-001"
+  ],
+  "case_inputs_sha256": "ab443ad0b29ffd408fed07ed2654d81c8518f1257534432e23caf4a5c146f55a",
+  "code_fingerprints": {
+    "scripts/experiments/run_baselines.py": "8f23e7c732aa74ec0a3c89f2ba5c66b71639f0ba056d8c9c22496608857c4e51",
+    "src/contextguard/application.py": "d0467eabec07060d8df5d555e3e6be19dea0f7bf095a27aef7525efcfaa34c4f",
+    "src/contextguard/contracts/__init__.py": "5689d3ee48d47ca49e5c5b85a27088714d1d8c83e5280b7e63a9e46ee1b97974",
+    "src/contextguard/contracts/agent.py": "3c5ef77a3081baf566d24beac3037a9d0d1a4380d9278e155fe1c4bade2fcb97",
+    "src/contextguard/contracts/common.py": "dc9ed9781c828d78f714505fffbcdc97c4b7313cb03e6c855a86bae51f963dce",
+    "src/contextguard/contracts/evaluation.py": "d0e529de80b6f74695c99716a3e2d0b65941823c3381fcb4cca0dc78636e36ae",
+    "src/contextguard/contracts/interfaces.py": "3cfea79cea43d6270a4d8a3c73c3caaf94ad69bfcfe88521bc9f3d19c9f53f1a",
+    "src/contextguard/contracts/knowledge.py": "417e7f7da5a17d1727e88c19cf0ea7c8055f2337449d4256722bef997634236c",
+    "src/contextguard/contracts/model_io.py": "803c41b67b69f3c37fd4648141385119f8faea833cb0c896aa4e6cc2209aaa3d",
+    "src/contextguard/contracts/retrieval.py": "5c776931f001ecb94cabe52497fb797e0abf8fb2e6375f76004eed9eda330e2e",
+    "src/contextguard/contracts/runtime.py": "43802b53ba30f4c2e02c62bf766f06396d61a3fbaf9aaf313640f8a838f5a677",
+    "src/contextguard/contracts/services.py": "76534795e6995e71c0c990ccd378c19ae65fdb491e040f877b311fb28bf115f4",
+    "src/contextguard/contracts/trace.py": "e65767160327ec6db8860d91d3dd7bac2d8658c61ae05a7bab2cf29f0933e879",
+    "src/contextguard/evaluation/__init__.py": "c94a15697aa78620cea71a09ab9b63aeddbbda904fd239881f1efddc656f08fb",
+    "src/contextguard/evaluation/adapter.py": "798907fdef051be4c33ae9540e6b56a68039796a4cc77aa6a2c50871c3ccaa7a",
+    "src/contextguard/evaluation/dataset.py": "2cd25b742665188c730e09bf3226a838467e02f3f03358c62b942a3cdc3e31e4",
+    "src/contextguard/evaluation/integration/__init__.py": "0fb3eb189626be82f3619f168e5c8c3b3505196df2e2e55affb715107295bb8f",
+    "src/contextguard/evaluation/integration/agent.py": "2acf27bd8221a6f7f10fcaefaa814308bd1746c2ae4538079dab7c6105af8c2c",
+    "src/contextguard/evaluation/integration/baselines.py": "fcc1bb7ca5085efc0960b6dee49cec2cd17067b0304d5464ed2695b6e4403a7f",
+    "src/contextguard/evaluation/integration/knowledge.py": "00660651e4209f4170d6640e5747743be5636fdd88a3908251c2b92f1334ea08",
+    "src/contextguard/evaluation/integration/phase2c_cases.py": "efa42a823131484ffee52819c9c09527e24e7e6582825a02cc4838a566f43cf8",
+    "src/contextguard/evaluation/integration/phase2c_journal.py": "cbf4bba746d542426fe126bbd1d53d2a3634821436d0ca3d5aba3f9071b2397d",
+    "src/contextguard/evaluation/integration/phase2c_report.py": "aa35bf14ae225377e25d4927b5ffebf3fb235d152945b84e41b397476a48821d",
+    "src/contextguard/evaluation/integration/phase2c_runner.py": "402e9d68a2f97420e8e0bf9ebeb024ee51d67d9432c25f46d06fb806ca0fb7f9",
+    "src/contextguard/evaluation/integration/verify.py": "d7d6d884a3867f2e113a741fcecdec476431412060d5a24a0cdeb3f815a28cff",
+    "src/contextguard/evaluation/metrics.py": "9ea1efc4aadf22c6d7b1027f72d97447b4b039b54ab95bad503b95bcc13f5e7c",
+    "src/contextguard/evaluation/report.py": "a226c8611408ff5169e28eafd9dcbcece6aaf0436572945330390811f48a5345",
+    "src/contextguard/evaluation/runner.py": "a1d5897bbac71d527afabe3ff56a40b6f7d26e03d11d278678b270a7deec250c",
+    "src/contextguard/evaluation/scoring.py": "144995ce5f02af151dbd0c02952a6ffff7df357b57763ae3ca89d3e4bb076b8a",
+    "src/contextguard/harness/__init__.py": "65ec62373486e68ef9f31c2d379cc6f589ac0f9b86e05729b9f0f84e620a56ed",
+    "src/contextguard/harness/context/__init__.py": "fa3f21135990f35cb8bbfb3036d79ef18afb9b56dbe393df6ca1b6a10b72a489",
+    "src/contextguard/harness/context/package.py": "abfbed79c7a57bbe4b5ed690bc07eaa47f816fdcf6c4482f345e626f4c29b4c0",
+    "src/contextguard/harness/demo.py": "2fb43f824574d7f7509f1b0b2adf5e26270695fa771035965184f50c311b7a8b",
+    "src/contextguard/harness/evidence/__init__.py": "bb8f86faeebffcd4b43cc6f0ef3222c0f2e406cd69d979beae87e1e3605a4f0d",
+    "src/contextguard/harness/evidence/conflicts.py": "04cfd2b18874ba7e5e0b056aab6cc9b00dc316524755206a1d74f3497801cda5",
+    "src/contextguard/harness/evidence/eligibility.py": "71a910253f54d644709459d11b1caa096e79f6cf35f4bd7d22b3b4fc12ff62ca",
+    "src/contextguard/harness/evidence/engine.py": "8574b2bb0f54a7a0247fb6a7131ef8a698cdc88fb46eb5c7e6ba16ef991ec4cb",
+    "src/contextguard/harness/evidence/rules.py": "5749c9fa4fcc1859e6e1084daac51b2a43c9ce00525581688a59bcb4bea88b00",
+    "src/contextguard/harness/evidence/telemetry.py": "4550f175a8c3f1f730e89edd28578d219cf630ebe2986997fa0b76e99223d022",
+    "src/contextguard/harness/evidence/verification.py": "8cf189e2abfd43b7d4da5c80950bdd0517310143873929fac64905292d168150",
+    "src/contextguard/harness/runtime/__init__.py": "b3682f085190b7a6e50c90442f103ac90a3b4bcd2f6eaeab5dd1633fb1188416",
+    "src/contextguard/harness/runtime/limits.py": "d84b981b484d318e901d1b35c459984c09c288e596b394aa1d64390bba014a0f",
+    "src/contextguard/harness/runtime/model.py": "129153d7cf2c4f8f87a5a150744ed5d3b7a074eb7c6d151d490552371eecd2e5",
+    "src/contextguard/harness/runtime/observe.py": "de6a9ae016daf67822632282c8b32dc4dd6e80c56100f38cb494eae26b96254e",
+    "src/contextguard/harness/runtime/planning.py": "9c634beb85771cc1b3fda365104b4af9a899cee2f35ee15eac76adfd39d2b8c1",
+    "src/contextguard/harness/runtime/routing.py": "40af7bb1d8e26db1b55e33dfa7908dac1d3c0d3a47dea4ad480571d2b8b9a87a",
+    "src/contextguard/harness/runtime/runtime.py": "49df710eeadd828d80879623c85498aea25e2b5bd86ec03fad522d93d60c26d6",
+    "src/contextguard/harness/runtime/turn.py": "88597b083559ebedb491b4da4e34e4971524babd3d001a177eaf6cbad281fcad",
+    "src/contextguard/harness/session/__init__.py": "39148074bfa057a7060e194a850298a153e4ca003847c6071eee66c06622a121",
+    "src/contextguard/harness/session/store.py": "e3efb01d4ff3278e8198c8def5d593f9d8c1b4b93009f410ab6342ee2ff7cdfa",
+    "src/contextguard/knowledge/__init__.py": "da816b62f46f1ed272b6e0d40abba80d344831e4ca01fe2bbcf7f9822cff931d",
+    "src/contextguard/knowledge/ingestion.py": "f3be8e8b089ecd61e7ea345583f57f784d3c4879b0400622807422af0d7fe7ee",
+    "src/contextguard/knowledge/policy.py": "7d3becec254ba9f53ccb2e9034c1b9ddc12e5d1385759220ed36d4ebecd5fa2f",
+    "src/contextguard/knowledge/repository.py": "fe7a577eddfa2c6227b1f32019f686f9443733668c859d5e0dd2e6388ae7e7a8",
+    "src/contextguard/knowledge/text.py": "a7f0dc7734b44983832ecdb4045fe8a29623c5d5470ec4b2498e2f5241fc968b",
+    "src/contextguard/knowledge/versions.py": "16b0dd986101eefb2352eaf1ca95b4ee50a02a5c9252576b9caa538fc7885351",
+    "src/contextguard/models/__init__.py": "4caddaeafbca00e22b9e6d4feae0f24d1f8d1649cd03456cdef60096c77f4a19",
+    "src/contextguard/models/fake.py": "b82f6a3d2eb0d3f017c09e8cf61083218b29e55874081f4f219f8c3a6c35170e",
+    "src/contextguard/models/openai_compatible.py": "5b528cb0eac945e270faed71431418b84f024709881b1ff3659b71c1a7118555",
+    "src/contextguard/models/settings.py": "e194387a3e3c9572a819b3a7cbf65b7933c9d9c5ebdfbd1e998bd0ffb02bf92f",
+    "src/contextguard/models/structured.py": "ac538aab25eaa3a6925080b8d67a2e605ec2b0b4fa4c8c3ab2d2b6a1d3c5f473",
+    "src/contextguard/observability/__init__.py": "a7f64977d2cea6b97357f6ac55d88449825ec1e874379ae31d9b9cc7414fec84",
+    "src/contextguard/observability/jsonl.py": "ebe8b83c851dcc4288e2c6b0c6984fedeb1d820aa33dfb431509b66fa8374736",
+    "src/contextguard/retrieval/__init__.py": "c3c37b438ac07a74bbde0c6ff139fff660bf1cdb8af7e0249a579d34629469dd",
+    "src/contextguard/retrieval/baselines.py": "70a0ac9c7c9fbb54b0c12940692339fa8292911b325f7977c9729e1841f48750",
+    "src/contextguard/retrieval/corpus.py": "666f480256c15c428404bca79342c4f176e11a4704a9db4d3a4276aade701351",
+    "src/contextguard/retrieval/dense.py": "9c7e3d48421d78f9e4e228a8e0f784f40f83307cef937c3373d1a6ac6df3c470",
+    "src/contextguard/retrieval/embedding.py": "d1e4b4c24046bc615dde0da6a142021d1a85d18ffe07d5e1a9afa50b037d4ef3",
+    "src/contextguard/retrieval/policy.py": "277d868ef4030b9f3af6c9806b4112654732055ac62d1088719c3f1380c9370d",
+    "src/contextguard/retrieval/ranking.py": "50ad22cd196c7a13b782f99df0a22f762ac5404b06a5426d1f94df4cc80f84f7",
+    "src/contextguard/retrieval/service.py": "77376bdc30b90bc3162044e915e5c038b1b584bdadb2940dca5b704c1c322e67",
+    "src/contextguard/retrieval/sparse.py": "da32661187a48712fbfd857fc9f5bd61ae13fe0dcdad6f5030945327aeaa88de",
+    "src/contextguard/tools/__init__.py": "5a556e8cdf514583cd8f3286884aaed9442ac848448656331a2f88187ea4e38c",
+    "src/contextguard/tools/registry.py": "1233f8a35ae3c2c5cd60f142c6ef259231d6f876ef8654b0cba58d84eff160b5"
+  },
+  "dataset_version": "contextguard-bench-1.0.0",
+  "dependencies": {
+    "httpx": "0.29.0",
+    "jieba": "0.42.1",
+    "pydantic": "2.14.4",
+    "qdrant-client": "1.20.0",
+    "sentence-transformers": "5.7.0",
+    "torch": "2.15.0"
+  },
+  "dev_sha256": "dd092ee39edd60facf342af6f2bc2acc495eb7206cb84867d57138512957110b",
+  "embedding": {
+    "fingerprint": "06865dd116a3b3b26128705370d996a9596b9de29d1a2e98bb754d8ee3af060e",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "settings": {
+      "batch_size": 32,
+      "cache_entries": 2048,
+      "dimension": 512,
+      "local_files_only": false,
+      "max_sequence_length": 512,
+      "model_name": "BAAI/bge-small-zh-v1.5",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "revision": null
+    }
+  },
+  "evaluator_version": "evaluator_v2",
+  "explicit_pilot_case_ids": [
+    "CG-001"
+  ],
+  "generation": {
+    "max_completion_tokens": 512,
+    "temperature": 0.0,
+    "top_k": 12
+  },
+  "git_head": "1348dbb72aae86758308ce18a724e1e5e0729f9c",
+  "methods": [
+    "contextguard_agent",
+    "direct_llm",
+    "metadata_aware_rag",
+    "vanilla_rag"
+  ],
+  "mode": "live_development",
+  "model": {
+    "adapter": "openai_compatible",
+    "chat_template_enable_thinking": false,
+    "endpoint_sha256": "52674fee233a8255d40eabb0ea911fed41af936dadf3a27a97f464eab547087a",
+    "provider_host": "api-inference.modelscope.cn",
+    "requested_version": "Qwen/Qwen3.5-35B-A3B",
+    "transport_max_retries": 0,
+    "transport_timeout_seconds": 30
+  },
+  "prices_usd_per_million": {
+    "input": null,
+    "output": null
+  },
+  "prompt_overhead": 256,
+  "prompt_version": "70a0ac9c7c9fbb54b0c12940692339fa8292911b325f7977c9729e1841f48750",
+  "retrieval": {
+    "contextguard_agent": "authorized hybrid with governed runtime and JSON actions",
+    "direct_llm": null,
+    "metadata_aware_rag": {
+      "bm25": {
+        "b": 0.75,
+        "k1": 1.5
+      },
+      "history": "benchmark historical mode",
+      "pending": false,
+      "rrf": {
+        "dense_candidates": 30,
+        "k": 60,
+        "sparse_candidates": 30
+      },
+      "strategy": "hybrid"
+    },
+    "vanilla_rag": "dense_acl_only"
+  },
+  "run_id": "phase24-pilot",
+  "schema_version": 1,
+  "sidecar_sha256": {
+    "benchmark/replays.json": "092141344433b8b60c8a47363b31c6886dbfb57f6c591932073feb0bc530caf3",
+    "benchmark/rubrics.json": "3ca8c5d787ac147dd4196f68d0346896996b79d0bda5c3cde201d88a8570a73b"
+  },
+  "snapshot_sha256": {
+    "synthetic-2026-07-before": "7ccebf6f7deed6dc0280e881fb9594e7f6ce708f4aaf2aa999739f43f7a8fb4f"
+  },
+  "split": "dev"
+}

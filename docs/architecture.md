@@ -27,8 +27,8 @@ flowchart LR
 | `retrieval` 与 `baselines` | 基于核准范围的 BM25、Qdrant、Embedding、RRF 和基线 | 已实现，Phase 2.0 已验证真实 BGE 索引 |
 | `evaluation` 与 `data` | 样本、快照、评测和结果分析 | 已实现，Phase 2.0 已连接三种基线 |
 | `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | Phase 2.4 已接入完整 Runtime 和 Evidence Engine |
-| `feedback` | 人工纠错、审批、回归、发布与回退 | 后续阶段 |
-| `app` | FastAPI 和 Streamlit Demo | 后续阶段 |
+| `feedback` | 人工纠错、审批、回归、发布与回退 | Phase 3A 已独立完成真实模型闭环 |
+| `app` | FastAPI 和 Streamlit Demo | Phase 3B 已独立完成，真实治理接线待 Phase 4 |
 
 ## 请求与证据流
 

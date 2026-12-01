@@ -1,0 +1,98 @@
+{
+  "mode": "live",
+  "governance": "unavailable",
+  "quota": {
+    "used": 9,
+    "limit": 15,
+    "stopped_http": null
+  },
+  "turns": [
+    {
+      "scenario": "normal",
+      "status": "answered",
+      "origins": [
+        "live"
+      ],
+      "reason": "answered",
+      "trace_id": "0f66ad2b7787473bb36c1adf1700f506",
+      "events": 33,
+      "verification": true,
+      "verified_evidence": [
+        {
+          "knowledge_id": "m_subsidy-v2",
+          "verified": true,
+          "visible_text": true
+        }
+      ],
+      "metrics": {
+        "latency_ms": 6333.399900002405,
+        "model_calls": 4,
+        "retrieval_ms": 249.74650000149268,
+        "usage": {
+          "prompt_tokens": 3153,
+          "completion_tokens": 337,
+          "total_tokens": 3490
+        },
+        "missing_usage_calls": 0,
+        "citations": 1,
+        "http_status": null
+      }
+    },
+    {
+      "scenario": "clarification",
+      "status": "needs_clarification",
+      "origins": [
+        "live"
+      ],
+      "reason": "clarification_required",
+      "trace_id": "84896e0af5f34026a18f348e05207abb",
+      "events": 13,
+      "verification": false,
+      "verified_evidence": [],
+      "metrics": {
+        "latency_ms": 808.1434999985504,
+        "model_calls": 1,
+        "retrieval_ms": null,
+        "usage": {
+          "prompt_tokens": 421,
+          "completion_tokens": 22,
+          "total_tokens": 443
+        },
+        "missing_usage_calls": 0,
+        "citations": 0,
+        "http_status": null
+      }
+    },
+    {
+      "scenario": "resume",
+      "status": "answered",
+      "origins": [
+        "live"
+      ],
+      "reason": "answered",
+      "trace_id": "3880b2f57964481bb84154f40d413780",
+      "events": 34,
+      "verification": true,
+      "verified_evidence": [
+        {
+          "knowledge_id": "m_subsidy-v2",
+          "verified": true,
+          "visible_text": true
+        }
+      ],
+      "metrics": {
+        "latency_ms": 6762.059700002283,
+        "model_calls": 4,
+        "retrieval_ms": 110.52869999912218,
+        "usage": {
+          "prompt_tokens": 3215,
+          "completion_tokens": 350,
+          "total_tokens": 3565
+        },
+        "missing_usage_calls": 0,
+        "citations": 1,
+        "http_status": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Local ContextGuard demonstration."""

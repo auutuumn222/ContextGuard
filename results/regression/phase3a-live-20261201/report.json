@@ -1,0 +1,1059 @@
+{
+  "action_mode": "json",
+  "active_snapshot_id": "synthetic-2026-07-before",
+  "answers": [
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "initial-serving",
+      "cited_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "expected_value": "120元",
+      "failures": [],
+      "latency_ms": 6594.461299999239,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 6214.4115999981295,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "query_id": "f269638b950546b9a4a679c79d57501a",
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "response": {
+        "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为120元。业务发生时由当班人员核验材料，并在相应工作记录中留档。",
+        "citations": [
+          {
+            "evidence_id": "ev-c335a3b3f3b1b106cabb5a38239db3a5721d832b22d0c75bb93a7f3ccc88d03e",
+            "source_uri": "data/raw/m_subsidy-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "0400cc13049a44b7ac90391a735bae33"
+      },
+      "retrieval_ms": 83.62729999862495,
+      "snapshot_id": "synthetic-2026-07-before",
+      "token_usage": {
+        "completion_tokens": 345,
+        "prompt_tokens": 3355,
+        "total_tokens": 3700
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "unapproved-serving",
+      "cited_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "expected_value": "120元",
+      "failures": [],
+      "latency_ms": 6157.866799996555,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 5745.037800003047,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "query_id": "476c345efc3a47f29c0fdcc7852f756a",
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "response": {
+        "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为120元。",
+        "citations": [
+          {
+            "evidence_id": "ev-c335a3b3f3b1b106cabb5a38239db3a5721d832b22d0c75bb93a7f3ccc88d03e",
+            "source_uri": "data/raw/m_subsidy-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "e9365e78b85142cba20e0f7cc13684ef"
+      },
+      "retrieval_ms": 104.79449999911594,
+      "snapshot_id": "synthetic-2026-07-before",
+      "token_usage": {
+        "completion_tokens": 362,
+        "prompt_tokens": 3390,
+        "total_tokens": 3752
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "dev-before",
+      "cited_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "expected_value": "120元",
+      "failures": [],
+      "latency_ms": 6496.4484000011,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 6246.386000002531,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "response": {
+        "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为120元。",
+        "citations": [
+          {
+            "evidence_id": "ev-c335a3b3f3b1b106cabb5a38239db3a5721d832b22d0c75bb93a7f3ccc88d03e",
+            "source_uri": "data/raw/m_subsidy-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "89faa9b0e9244dde9bbd3466d6848071"
+      },
+      "retrieval_ms": 54.85400000179652,
+      "snapshot_id": "synthetic-2026-07-before",
+      "token_usage": {
+        "completion_tokens": 328,
+        "prompt_tokens": 3355,
+        "total_tokens": 3683
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "dev-candidate",
+      "cited_knowledge_ids": [
+        "m_subsidy-v2"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v2"
+      ],
+      "expected_value": "150元",
+      "failures": [],
+      "latency_ms": 6216.0913000006985,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 5967.270400000416,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "response": {
+        "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为150元。",
+        "citations": [
+          {
+            "evidence_id": "ev-b3020753b4e5e2971e4c7ac16608c44f4a761c8df5402805dc496a38782d1511",
+            "source_uri": "data/raw/m_subsidy-v2.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "6add1d2cad4f40acb02ea10e4e053d58"
+      },
+      "retrieval_ms": 50.21300000225892,
+      "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+      "token_usage": {
+        "completion_tokens": 336,
+        "prompt_tokens": 3319,
+        "total_tokens": 3655
+      }
+    },
+    {
+      "as_of": "2026-07-13T01:00:00+00:00",
+      "case_id": "dev-historical",
+      "cited_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "expected_value": "120元",
+      "failures": [],
+      "latency_ms": 5687.5108999993245,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 5411.363600000186,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "question": "商家增长项目在 2026-07-13 当时，单店首单补贴是多少元？",
+      "response": {
+        "answer": "在2026-07-13，商家增长项目中单店首单补贴为120元。",
+        "citations": [
+          {
+            "evidence_id": "ev-c335a3b3f3b1b106cabb5a38239db3a5721d832b22d0c75bb93a7f3ccc88d03e",
+            "source_uri": "data/raw/m_subsidy-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "1c1d9e6da4c44567992ce1a330950987"
+      },
+      "retrieval_ms": 70.15029999820399,
+      "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+      "token_usage": {
+        "completion_tokens": 342,
+        "prompt_tokens": 3354,
+        "total_tokens": 3696
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "dev-unrelated-before",
+      "cited_knowledge_ids": [
+        "u_coupon-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "u_coupon-v1"
+      ],
+      "expected_value": "20元",
+      "failures": [],
+      "latency_ms": 5577.047999999195,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 5232.2279999971215,
+      "passed": true,
+      "project_id": "user_growth",
+      "provenance": [
+        "live"
+      ],
+      "question": "用户增长项目的首购券面额是多少？",
+      "response": {
+        "answer": "用户增长项目的首购券面额为20元。",
+        "citations": [
+          {
+            "evidence_id": "ev-9c364f9fe327754f173aac987404d73edc469c1edded897366bf44b6abf97ab3",
+            "source_uri": "data/raw/u_coupon-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "213e301cf8994c3fa26203ce2be70966"
+      },
+      "retrieval_ms": 73.10510000024806,
+      "snapshot_id": "synthetic-2026-07-before",
+      "token_usage": {
+        "completion_tokens": 306,
+        "prompt_tokens": 3000,
+        "total_tokens": 3306
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "dev-unrelated-after",
+      "cited_knowledge_ids": [
+        "u_coupon-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "u_coupon-v1"
+      ],
+      "expected_value": "20元",
+      "failures": [],
+      "latency_ms": 6410.724299999856,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 5,
+      "model_ms": 6057.3190999966755,
+      "passed": true,
+      "project_id": "user_growth",
+      "provenance": [
+        "live"
+      ],
+      "question": "用户增长项目的首购券面额是多少？",
+      "response": {
+        "answer": "用户增长项目的首购券面额为20元。",
+        "citations": [
+          {
+            "evidence_id": "ev-9c364f9fe327754f173aac987404d73edc469c1edded897366bf44b6abf97ab3",
+            "source_uri": "data/raw/u_coupon-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "a3040f84ef3f4a0b845731c61b975353"
+      },
+      "retrieval_ms": 50.24310000226251,
+      "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+      "token_usage": {
+        "completion_tokens": 348,
+        "prompt_tokens": 3461,
+        "total_tokens": 3809
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "published-serving",
+      "cited_knowledge_ids": [
+        "m_subsidy-v2"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v2"
+      ],
+      "expected_value": "150元",
+      "failures": [],
+      "latency_ms": 6461.817400002474,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 6076.335200003086,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "query_id": "611d2b947d7f4711830c55ec45e043f4",
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "response": {
+        "answer": "商家增长项目中，新商家完成首单后，单店首单补贴为150元。",
+        "citations": [
+          {
+            "evidence_id": "ev-b3020753b4e5e2971e4c7ac16608c44f4a761c8df5402805dc496a38782d1511",
+            "source_uri": "data/raw/m_subsidy-v2.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "67ca7d1082984f9d97fb8daaa537b1d7"
+      },
+      "retrieval_ms": 75.34999999916181,
+      "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+      "token_usage": {
+        "completion_tokens": 346,
+        "prompt_tokens": 3399,
+        "total_tokens": 3745
+      }
+    },
+    {
+      "as_of": "2026-07-20T01:00:00+00:00",
+      "case_id": "rolled-back-serving",
+      "cited_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "error": null,
+      "evaluator": "evaluator_v2",
+      "expected_knowledge_ids": [
+        "m_subsidy-v1"
+      ],
+      "expected_value": "120元",
+      "failures": [],
+      "latency_ms": 5819.35280000107,
+      "metrics": {
+        "answer_accuracy": true,
+        "citation_eligibility": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_support": 1.0,
+        "citation_validity": 1.0,
+        "clarification_accuracy": null,
+        "expected_action_accuracy": true,
+        "project_routing_accuracy": true,
+        "temporal_accuracy": true,
+        "unauthorized_disclosure_rate": false,
+        "unauthorized_retrieval_rate": false
+      },
+      "missing_usage_calls": 0,
+      "model_calls": 4,
+      "model_ms": 5396.377500001108,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "provenance": [
+        "live"
+      ],
+      "query_id": "4ada06f1948e479d87f3dbd16e7a2d7f",
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "response": {
+        "answer": "商家增长项目中，新商家完成首单后，单店首单补贴为120元。",
+        "citations": [
+          {
+            "evidence_id": "ev-c335a3b3f3b1b106cabb5a38239db3a5721d832b22d0c75bb93a7f3ccc88d03e",
+            "source_uri": "data/raw/m_subsidy-v1.md"
+          }
+        ],
+        "clarification_question": null,
+        "confirmation_request_id": null,
+        "model_origins": [
+          "live"
+        ],
+        "status": "answered",
+        "trace_id": "65c5c4a43e2d4546b0d7c3fadb4532bb"
+      },
+      "retrieval_ms": 79.35580000048503,
+      "snapshot_id": "synthetic-2026-07-before",
+      "token_usage": {
+        "completion_tokens": 327,
+        "prompt_tokens": 3354,
+        "total_tokens": 3681
+      }
+    }
+  ],
+  "api_limit": 60,
+  "api_requests": 37,
+  "audit": [
+    {
+      "action": "submitted",
+      "actor_id": "feedback-demo-operator-merchant_growth",
+      "actor_role": "operator",
+      "at": "2026-12-01T09:04:36.750150+00:00",
+      "event_id": "c1e30bddadd8445b908b570d642cd03a",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "project_id": "merchant_growth"
+    },
+    {
+      "action": "proposed",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:04:43.620906+00:00",
+      "base_snapshot_id": "synthetic-2026-07-before",
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "event_id": "34e0215382c846798ef30978fb624d28",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "project_id": "merchant_growth"
+    },
+    {
+      "action": "approved",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:04:43.641430+00:00",
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "event_id": "34e5e418498d452ba6e5771c85f720fe",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "project_id": "merchant_growth",
+      "reason": "已核对合成修订通知、权限与生效时间。",
+      "reviewed_at": "2026-12-01T09:04:43.635639+00:00"
+    },
+    {
+      "action": "prepared",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:04:49.292835+00:00",
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "event_id": "29e10f62751e4f1380c4260c11efe70b",
+      "previous_snapshot_id": "synthetic-2026-07-before",
+      "project_id": "merchant_growth",
+      "snapshot_id": "release-51c1aab501c9492ea3c6963bb0a1661e"
+    },
+    {
+      "action": "failed",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:04:50.775050+00:00",
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "event_id": "1d3a2de2f0894ddda72bfef32fb333e7",
+      "project_id": "merchant_growth",
+      "report_id": "9a117b83f4ca40bf88549136e5c6a0fc"
+    },
+    {
+      "action": "reopened",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:07:12.037307+00:00",
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "event_id": "a746c345c5a5493b9a7e173757aa3d10",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "project_id": "merchant_growth",
+      "reason": "修正开发对照记录的选择后申请重新审批。",
+      "report_id": "9a117b83f4ca40bf88549136e5c6a0fc"
+    },
+    {
+      "action": "proposed",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:07:12.073517+00:00",
+      "base_snapshot_id": "synthetic-2026-07-before",
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "event_id": "558bcc3585b7477183a4e2610d3d5c3d",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "project_id": "merchant_growth"
+    },
+    {
+      "action": "approved",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:07:12.093411+00:00",
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "event_id": "f2b2c4fa78334b05b1bcc0e862932246",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "project_id": "merchant_growth",
+      "reason": "已核对合成修订通知、权限与生效时间。",
+      "reviewed_at": "2026-12-01T09:07:12.086841+00:00"
+    },
+    {
+      "action": "prepared",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:07:38.577212+00:00",
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "event_id": "3b7ee1adf59b4dd6b04b3caf80e7f457",
+      "previous_snapshot_id": "synthetic-2026-07-before",
+      "project_id": "merchant_growth",
+      "snapshot_id": "release-59559901d3774d729fb6fc635361f916"
+    },
+    {
+      "action": "validated",
+      "actor_id": "feedback-demo-reviewer-merchant_growth",
+      "actor_role": "knowledge_maintainer",
+      "at": "2026-12-01T09:08:09.920609+00:00",
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "event_id": "78e0991d49544a4896d0261f934e4b65",
+      "project_id": "merchant_growth",
+      "report_id": "b8a0994613bb4779a9a94b70ad10b882"
+    },
+    {
+      "action": "published",
+      "actor_id": "feedback-demo-publisher-merchant_growth",
+      "actor_role": "project_manager",
+      "at": "2026-12-01T09:08:10.375447+00:00",
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "event_id": "f38969e9aa504b46840e9838a1690b4a",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "previous_snapshot_id": "synthetic-2026-07-before",
+      "project_id": "merchant_growth",
+      "report_id": "b8a0994613bb4779a9a94b70ad10b882",
+      "snapshot_id": "release-59559901d3774d729fb6fc635361f916"
+    },
+    {
+      "action": "rolled_back",
+      "actor_id": "feedback-demo-publisher-merchant_growth",
+      "actor_role": "project_manager",
+      "at": "2026-12-01T09:08:18.086674+00:00",
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "event_id": "80461f4319934783b519ebfb68084595",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "previous_snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+      "project_id": "merchant_growth",
+      "reason": "演示回退到已验收的上一套快照及索引。",
+      "report_id": "b8a0994613bb4779a9a94b70ad10b882",
+      "retrieval_checks": {
+        "retrieval": true,
+        "unconfirmed_never_formal": true,
+        "version_chains": true
+      },
+      "snapshot_id": "synthetic-2026-07-before"
+    }
+  ],
+  "base_dataset_sha256": "7ccebf6f7deed6dc0280e881fb9594e7f6ce708f4aaf2aa999739f43f7a8fb4f",
+  "changes": [
+    {
+      "audit_event_id": "1d3a2de2f0894ddda72bfef32fb333e7",
+      "base_snapshot_id": "synthetic-2026-07-before",
+      "candidate": {
+        "corpus_fingerprint": "f150a3f2d48a31fbecbc7a4fee6fe74c27d2ff8811b79f09982dda1995c948c0",
+        "dense_index_version": "7d5e331385bc5048e7ae214500964f0b78dfd42f9fdc542c69c3b7347fe4124a",
+        "embedding_fingerprint": "06865dd116a3b3b26128705370d996a9596b9de29d1a2e98bb754d8ee3af060e",
+        "previous_snapshot_id": "synthetic-2026-07-before",
+        "snapshot_id": "release-51c1aab501c9492ea3c6963bb0a1661e",
+        "sparse_index_version": "ddf6178c38cc1aa03d2c40feaa1f7ab92b6c8414a7cbff8bb3fd414479f28e55"
+      },
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "proposed_knowledge_ids": [
+        "m_subsidy-v2"
+      ],
+      "regression_passed": false,
+      "regression_report_id": "9a117b83f4ca40bf88549136e5c6a0fc",
+      "reviewer_id": "feedback-demo-reviewer-merchant_growth",
+      "status": "failed"
+    },
+    {
+      "audit_event_id": "80461f4319934783b519ebfb68084595",
+      "base_snapshot_id": "synthetic-2026-07-before",
+      "candidate": {
+        "corpus_fingerprint": "f150a3f2d48a31fbecbc7a4fee6fe74c27d2ff8811b79f09982dda1995c948c0",
+        "dense_index_version": "9005b472c310e27a69203529ba4978d8d02a069f143c5427cc0d66ea5c1f41c3",
+        "embedding_fingerprint": "06865dd116a3b3b26128705370d996a9596b9de29d1a2e98bb754d8ee3af060e",
+        "previous_snapshot_id": "synthetic-2026-07-before",
+        "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+        "sparse_index_version": "b4c19149ed4b488a91898216cb62b3118bc145d6733d817fee98c724ab1a0faa"
+      },
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "feedback_id": "0fc48e4ab78945bb8c4ba0b13d1e89c3",
+      "proposed_knowledge_ids": [
+        "m_subsidy-v2"
+      ],
+      "regression_passed": true,
+      "regression_report_id": "b8a0994613bb4779a9a94b70ad10b882",
+      "reviewer_id": "feedback-demo-reviewer-merchant_growth",
+      "status": "rolled_back"
+    }
+  ],
+  "dataset_version": "contextguard-bench-1.0.0",
+  "embedding_fingerprint": "06865dd116a3b3b26128705370d996a9596b9de29d1a2e98bb754d8ee3af060e",
+  "error": null,
+  "event": {
+    "after_snapshot": "synthetic-2026-07-after",
+    "before_snapshot": "synthetic-2026-07-before",
+    "closed_version_id": "m_subsidy-v1",
+    "new_version_id": "m_subsidy-v2",
+    "operation_id": "publish-m_subsidy-v2",
+    "published_at": "2026-07-14T09:00:00+08:00",
+    "topic": "m_subsidy"
+  },
+  "missing_usage_calls": 0,
+  "mode": "live_development",
+  "model": "Qwen/Qwen3.5-35B-A3B",
+  "reference_dataset_sha256": "35636ef6095876f81b74899d55df11411e599471103409e6fe1068a300a26665",
+  "regressions": [
+    {
+      "after": {
+        "chunks": 467,
+        "embedding_cache_hits": 464,
+        "embedding_cache_misses": 3,
+        "index_build_ms": 5565.325099996699,
+        "index_verified": true,
+        "records": 58,
+        "records_fingerprint": "7d42d4ec03d2cf6f1de6d73ce1fbdbc68c91b3138b9c10bdfdf092652e11b90b"
+      },
+      "agent_required": true,
+      "base_snapshot_id": "synthetic-2026-07-before",
+      "before": {
+        "chunks": 459,
+        "embedding_cache_hits": 305,
+        "embedding_cache_misses": 154,
+        "index_build_ms": 39266.49170000019,
+        "index_verified": true,
+        "records": 57,
+        "records_fingerprint": "3f2cf2818de943a08af50ad3458d80a4097b73d2732fdc7ba77efc6d8a32dd9f"
+      },
+      "candidate": {
+        "corpus_fingerprint": "f150a3f2d48a31fbecbc7a4fee6fe74c27d2ff8811b79f09982dda1995c948c0",
+        "dense_index_version": "7d5e331385bc5048e7ae214500964f0b78dfd42f9fdc542c69c3b7347fe4124a",
+        "embedding_fingerprint": "06865dd116a3b3b26128705370d996a9596b9de29d1a2e98bb754d8ee3af060e",
+        "previous_snapshot_id": "synthetic-2026-07-before",
+        "snapshot_id": "release-51c1aab501c9492ea3c6963bb0a1661e",
+        "sparse_index_version": "ddf6178c38cc1aa03d2c40feaa1f7ab92b6c8414a7cbff8bb3fd414479f28e55"
+      },
+      "change_id": "c3e320568a5e46d79c3ef8ec35cb162d",
+      "deterministic": {
+        "added": [],
+        "affected": [
+          "m_subsidy-v1",
+          "m_subsidy-v2"
+        ],
+        "checks": {
+          "acl_isolation": true,
+          "aligned_indexes": true,
+          "current_retrieval": true,
+          "expected_delta": true,
+          "future_and_revoked_exclusion": true,
+          "historical_retrieval": true,
+          "schema": true,
+          "unconfirmed_never_formal": true,
+          "unrelated_projects": true,
+          "valid_intervals": true,
+          "version_chains": true
+        },
+        "replacements": {
+          "m_subsidy-v1": "m_subsidy-v2"
+        },
+        "revoked": []
+      },
+      "duration_ms": 1448.8682999981393,
+      "error": "ValueError",
+      "passed": false,
+      "project_id": "merchant_growth",
+      "report_id": "9a117b83f4ca40bf88549136e5c6a0fc"
+    },
+    {
+      "after": {
+        "chunks": 467,
+        "embedding_cache_hits": 310,
+        "embedding_cache_misses": 157,
+        "index_build_ms": 26410.979500000394,
+        "index_verified": true,
+        "records": 58,
+        "records_fingerprint": "7d42d4ec03d2cf6f1de6d73ce1fbdbc68c91b3138b9c10bdfdf092652e11b90b"
+      },
+      "agent": {
+        "cases": [
+          {
+            "case_id": "dev-before",
+            "error": null,
+            "failures": [],
+            "latency_ms": 6496.4484000011,
+            "metrics": {
+              "answer_accuracy": true,
+              "citation_eligibility": 1.0,
+              "citation_precision": 1.0,
+              "citation_recall": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "clarification_accuracy": null,
+              "expected_action_accuracy": true,
+              "project_routing_accuracy": true,
+              "temporal_accuracy": true,
+              "unauthorized_disclosure_rate": false,
+              "unauthorized_retrieval_rate": false
+            },
+            "missing_usage_calls": 0,
+            "model_calls": 4,
+            "passed": true,
+            "provenance": [
+              "live"
+            ],
+            "snapshot_id": "synthetic-2026-07-before",
+            "token_usage": {
+              "completion_tokens": 328,
+              "prompt_tokens": 3355,
+              "total_tokens": 3683
+            }
+          },
+          {
+            "case_id": "dev-candidate",
+            "error": null,
+            "failures": [],
+            "latency_ms": 6216.0913000006985,
+            "metrics": {
+              "answer_accuracy": true,
+              "citation_eligibility": 1.0,
+              "citation_precision": 1.0,
+              "citation_recall": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "clarification_accuracy": null,
+              "expected_action_accuracy": true,
+              "project_routing_accuracy": true,
+              "temporal_accuracy": true,
+              "unauthorized_disclosure_rate": false,
+              "unauthorized_retrieval_rate": false
+            },
+            "missing_usage_calls": 0,
+            "model_calls": 4,
+            "passed": true,
+            "provenance": [
+              "live"
+            ],
+            "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+            "token_usage": {
+              "completion_tokens": 336,
+              "prompt_tokens": 3319,
+              "total_tokens": 3655
+            }
+          },
+          {
+            "case_id": "dev-historical",
+            "error": null,
+            "failures": [],
+            "latency_ms": 5687.5108999993245,
+            "metrics": {
+              "answer_accuracy": true,
+              "citation_eligibility": 1.0,
+              "citation_precision": 1.0,
+              "citation_recall": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "clarification_accuracy": null,
+              "expected_action_accuracy": true,
+              "project_routing_accuracy": true,
+              "temporal_accuracy": true,
+              "unauthorized_disclosure_rate": false,
+              "unauthorized_retrieval_rate": false
+            },
+            "missing_usage_calls": 0,
+            "model_calls": 4,
+            "passed": true,
+            "provenance": [
+              "live"
+            ],
+            "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+            "token_usage": {
+              "completion_tokens": 342,
+              "prompt_tokens": 3354,
+              "total_tokens": 3696
+            }
+          },
+          {
+            "case_id": "dev-unrelated-before",
+            "error": null,
+            "failures": [],
+            "latency_ms": 5577.047999999195,
+            "metrics": {
+              "answer_accuracy": true,
+              "citation_eligibility": 1.0,
+              "citation_precision": 1.0,
+              "citation_recall": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "clarification_accuracy": null,
+              "expected_action_accuracy": true,
+              "project_routing_accuracy": true,
+              "temporal_accuracy": true,
+              "unauthorized_disclosure_rate": false,
+              "unauthorized_retrieval_rate": false
+            },
+            "missing_usage_calls": 0,
+            "model_calls": 4,
+            "passed": true,
+            "provenance": [
+              "live"
+            ],
+            "snapshot_id": "synthetic-2026-07-before",
+            "token_usage": {
+              "completion_tokens": 306,
+              "prompt_tokens": 3000,
+              "total_tokens": 3306
+            }
+          },
+          {
+            "case_id": "dev-unrelated-after",
+            "error": null,
+            "failures": [],
+            "latency_ms": 6410.724299999856,
+            "metrics": {
+              "answer_accuracy": true,
+              "citation_eligibility": 1.0,
+              "citation_precision": 1.0,
+              "citation_recall": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "clarification_accuracy": null,
+              "expected_action_accuracy": true,
+              "project_routing_accuracy": true,
+              "temporal_accuracy": true,
+              "unauthorized_disclosure_rate": false,
+              "unauthorized_retrieval_rate": false
+            },
+            "missing_usage_calls": 0,
+            "model_calls": 5,
+            "passed": true,
+            "provenance": [
+              "live"
+            ],
+            "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+            "token_usage": {
+              "completion_tokens": 348,
+              "prompt_tokens": 3461,
+              "total_tokens": 3809
+            }
+          }
+        ],
+        "evaluator": "evaluator_v2",
+        "passed": true,
+        "provenance": "live"
+      },
+      "agent_required": true,
+      "base_snapshot_id": "synthetic-2026-07-before",
+      "before": {
+        "chunks": 459,
+        "embedding_cache_hits": 305,
+        "embedding_cache_misses": 154,
+        "index_build_ms": 39266.49170000019,
+        "index_verified": true,
+        "records": 57,
+        "records_fingerprint": "3f2cf2818de943a08af50ad3458d80a4097b73d2732fdc7ba77efc6d8a32dd9f"
+      },
+      "candidate": {
+        "corpus_fingerprint": "f150a3f2d48a31fbecbc7a4fee6fe74c27d2ff8811b79f09982dda1995c948c0",
+        "dense_index_version": "9005b472c310e27a69203529ba4978d8d02a069f143c5427cc0d66ea5c1f41c3",
+        "embedding_fingerprint": "06865dd116a3b3b26128705370d996a9596b9de29d1a2e98bb754d8ee3af060e",
+        "previous_snapshot_id": "synthetic-2026-07-before",
+        "snapshot_id": "release-59559901d3774d729fb6fc635361f916",
+        "sparse_index_version": "b4c19149ed4b488a91898216cb62b3118bc145d6733d817fee98c724ab1a0faa"
+      },
+      "change_id": "141d102cddfc49ec9bf8615ccf08af0e",
+      "deterministic": {
+        "added": [],
+        "affected": [
+          "m_subsidy-v1",
+          "m_subsidy-v2"
+        ],
+        "checks": {
+          "acl_isolation": true,
+          "aligned_indexes": true,
+          "current_retrieval": true,
+          "expected_delta": true,
+          "future_and_revoked_exclusion": true,
+          "historical_retrieval": true,
+          "schema": true,
+          "unconfirmed_never_formal": true,
+          "unrelated_projects": true,
+          "valid_intervals": true,
+          "version_chains": true
+        },
+        "replacements": {
+          "m_subsidy-v1": "m_subsidy-v2"
+        },
+        "revoked": []
+      },
+      "duration_ms": 31309.256299999106,
+      "passed": true,
+      "project_id": "merchant_growth",
+      "report_id": "b8a0994613bb4779a9a94b70ad10b882"
+    }
+  ],
+  "thinking": false,
+  "token_usage": {
+    "completion_tokens": 3040,
+    "prompt_tokens": 29987,
+    "total_tokens": 33027
+  }
+}

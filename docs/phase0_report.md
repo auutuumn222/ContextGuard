@@ -1,6 +1,6 @@
 # Phase 0 验收记录
 
-日期为 2026-12-01。项目位于 `.`，使用 Windows x64、CPython 3.12.7 和 uv 0.13.10。虚拟环境位于项目下的 `.venv`。
+验收于 2026-12-01 在 Windows x64 上执行，使用 CPython 3.12.7 和 uv 0.13.10。虚拟环境位于项目下的 `.venv`。
 
 ## 完成内容
 
@@ -31,7 +31,7 @@ git remote -v
 | 检查 | 实际结果 |
 | --- | --- |
 | 依赖与环境 | uv 锁定 106 个包，默认虚拟环境安装 18 个包。离线锁文件校验通过。 |
-| 包导入 | 从 `src\contextguard\__init__.py` 导入成功。验证使用 Pydantic 2.14.4、HTTPX 0.29.0、Pytest 9.2.0。 |
+| 包导入 | 从 `src/contextguard/__init__.py` 导入成功。验证使用 Pydantic 2.14.4、HTTPX 0.29.0、Pytest 9.2.0。 |
 | 契约 | 数据模型经 JSON 往返。检查显式时区、时态和版本校验、项目边界、状态载荷和 Fake 来源拒绝。 |
 | 模型 | Fake 完全离线。兼容适配器通过 MockTransport 验证 HTTP 请求格式、超时、有限重试和安全错误。 |
 | JSONL | 测试在独立的 pytest 临时目录创建、追加并读回真实 JSONL，验证线程写入与损坏行报错。 |

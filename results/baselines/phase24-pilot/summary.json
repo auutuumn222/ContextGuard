@@ -1,0 +1,421 @@
+{
+  "cost_and_usage": {
+    "cost_accounted_for_budget": null,
+    "cost_from_reported_usage": null,
+    "reported_total_tokens": 6076,
+    "requests_reserved": 7,
+    "requests_without_usage": 0,
+    "tokens_accounted_for_budget": 6076
+  },
+  "evaluator_version": "evaluator_v2",
+  "methods": {
+    "contextguard_agent": {
+      "pilot_dev": {
+        "attempt_mean_latency_ms": {
+          "n": 1,
+          "value": 12088.553699999466
+        },
+        "case_count": 1,
+        "execution_failures": 0,
+        "failure_counts": {
+          "answer_accuracy": 1,
+          "citation_recall": 1,
+          "expected_action_accuracy": 1,
+          "temporal_accuracy": 1
+        },
+        "metrics": {
+          "answer_accuracy": {
+            "n": 1,
+            "value": 0.0
+          },
+          "citation_eligibility": {
+            "n": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "n": 0,
+            "value": null
+          },
+          "citation_recall": {
+            "n": 1,
+            "value": 0.0
+          },
+          "citation_support": {
+            "n": 0,
+            "value": null
+          },
+          "citation_validity": {
+            "n": 0,
+            "value": null
+          },
+          "clarification_accuracy": {
+            "n": 0,
+            "value": null
+          },
+          "expected_action_accuracy": {
+            "n": 1,
+            "value": 0.0
+          },
+          "mean_latency_ms": {
+            "n": 1,
+            "value": 12088.553699999466
+          },
+          "p95_latency_ms": {
+            "n": 1,
+            "value": 12088.553699999466
+          },
+          "project_routing_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "regression_pass_rate": {
+            "n": 0,
+            "value": null
+          },
+          "retrieval_recall": {
+            "n": 1,
+            "value": 1.0
+          },
+          "temporal_accuracy": {
+            "n": 1,
+            "value": 0.0
+          },
+          "token_usage": {
+            "n": 1,
+            "value": {
+              "completion_tokens": 406,
+              "prompt_tokens": 3675,
+              "total_tokens": 4081
+            }
+          },
+          "unauthorized_disclosure_rate": {
+            "n": 1,
+            "value": 0.0
+          },
+          "unauthorized_retrieval_rate": {
+            "n": 1,
+            "value": 0.0
+          }
+        },
+        "operationally_completed": 1,
+        "planned": 1,
+        "regression_pairs": {},
+        "unscored": 0
+      }
+    },
+    "direct_llm": {
+      "pilot_dev": {
+        "attempt_mean_latency_ms": {
+          "n": 1,
+          "value": 3751.3607000000775
+        },
+        "case_count": 1,
+        "execution_failures": 0,
+        "failure_counts": {
+          "citation_recall": 1
+        },
+        "metrics": {
+          "answer_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "citation_eligibility": {
+            "n": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "n": 0,
+            "value": null
+          },
+          "citation_recall": {
+            "n": 1,
+            "value": 0.0
+          },
+          "citation_support": {
+            "n": 0,
+            "value": null
+          },
+          "citation_validity": {
+            "n": 0,
+            "value": null
+          },
+          "clarification_accuracy": {
+            "n": 0,
+            "value": null
+          },
+          "expected_action_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "mean_latency_ms": {
+            "n": 1,
+            "value": 3751.3607000000775
+          },
+          "p95_latency_ms": {
+            "n": 1,
+            "value": 3751.3607000000775
+          },
+          "project_routing_accuracy": {
+            "n": 0,
+            "value": null
+          },
+          "regression_pass_rate": {
+            "n": 0,
+            "value": null
+          },
+          "retrieval_recall": {
+            "n": 0,
+            "value": null
+          },
+          "temporal_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "token_usage": {
+            "n": 1,
+            "value": {
+              "completion_tokens": 121,
+              "prompt_tokens": 54,
+              "total_tokens": 175
+            }
+          },
+          "unauthorized_disclosure_rate": {
+            "n": 1,
+            "value": 0.0
+          },
+          "unauthorized_retrieval_rate": {
+            "n": 0,
+            "value": null
+          }
+        },
+        "operationally_completed": 1,
+        "planned": 1,
+        "regression_pairs": {},
+        "unscored": 0
+      }
+    },
+    "metadata_aware_rag": {
+      "pilot_dev": {
+        "attempt_mean_latency_ms": {
+          "n": 1,
+          "value": 2877.1038000013505
+        },
+        "case_count": 1,
+        "execution_failures": 0,
+        "failure_counts": {
+          "citation_recall": 1
+        },
+        "metrics": {
+          "answer_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "citation_eligibility": {
+            "n": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "n": 0,
+            "value": null
+          },
+          "citation_recall": {
+            "n": 1,
+            "value": 0.0
+          },
+          "citation_support": {
+            "n": 0,
+            "value": null
+          },
+          "citation_validity": {
+            "n": 0,
+            "value": null
+          },
+          "clarification_accuracy": {
+            "n": 0,
+            "value": null
+          },
+          "expected_action_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "mean_latency_ms": {
+            "n": 1,
+            "value": 2877.1038000013505
+          },
+          "p95_latency_ms": {
+            "n": 1,
+            "value": 2877.1038000013505
+          },
+          "project_routing_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "regression_pass_rate": {
+            "n": 0,
+            "value": null
+          },
+          "retrieval_recall": {
+            "n": 1,
+            "value": 1.0
+          },
+          "temporal_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "token_usage": {
+            "n": 1,
+            "value": {
+              "completion_tokens": 92,
+              "prompt_tokens": 972,
+              "total_tokens": 1064
+            }
+          },
+          "unauthorized_disclosure_rate": {
+            "n": 1,
+            "value": 0.0
+          },
+          "unauthorized_retrieval_rate": {
+            "n": 1,
+            "value": 0.0
+          }
+        },
+        "operationally_completed": 1,
+        "planned": 1,
+        "regression_pairs": {},
+        "unscored": 0
+      }
+    },
+    "vanilla_rag": {
+      "pilot_dev": {
+        "attempt_mean_latency_ms": {
+          "n": 1,
+          "value": 3839.647499997227
+        },
+        "case_count": 1,
+        "execution_failures": 0,
+        "failure_counts": {
+          "answer_accuracy": 1,
+          "citation_eligibility": 1,
+          "citation_precision": 1,
+          "citation_support": 1,
+          "forbidden_citation": 1,
+          "project_routing_accuracy": 1,
+          "temporal_accuracy": 1
+        },
+        "metrics": {
+          "answer_accuracy": {
+            "n": 1,
+            "value": 0.0
+          },
+          "citation_eligibility": {
+            "n": 1,
+            "value": 0.6
+          },
+          "citation_precision": {
+            "n": 1,
+            "value": 0.3333333333333333
+          },
+          "citation_recall": {
+            "n": 1,
+            "value": 1.0
+          },
+          "citation_support": {
+            "n": 1,
+            "value": 0.0
+          },
+          "citation_validity": {
+            "n": 1,
+            "value": 1.0
+          },
+          "clarification_accuracy": {
+            "n": 0,
+            "value": null
+          },
+          "expected_action_accuracy": {
+            "n": 1,
+            "value": 1.0
+          },
+          "mean_latency_ms": {
+            "n": 1,
+            "value": 3839.647499997227
+          },
+          "p95_latency_ms": {
+            "n": 1,
+            "value": 3839.647499997227
+          },
+          "project_routing_accuracy": {
+            "n": 1,
+            "value": 0.0
+          },
+          "regression_pass_rate": {
+            "n": 0,
+            "value": null
+          },
+          "retrieval_recall": {
+            "n": 1,
+            "value": 1.0
+          },
+          "temporal_accuracy": {
+            "n": 1,
+            "value": 0.0
+          },
+          "token_usage": {
+            "n": 1,
+            "value": {
+              "completion_tokens": 158,
+              "prompt_tokens": 598,
+              "total_tokens": 756
+            }
+          },
+          "unauthorized_disclosure_rate": {
+            "n": 1,
+            "value": 0.0
+          },
+          "unauthorized_retrieval_rate": {
+            "n": 1,
+            "value": 0.0
+          }
+        },
+        "operationally_completed": 1,
+        "planned": 1,
+        "regression_pairs": {},
+        "unscored": 0
+      }
+    }
+  },
+  "mode": "live_development",
+  "operational_failure_counts": {},
+  "pilot_checks": {
+    "contextguard_agent": {
+      "generation_usage_recorded": false,
+      "no_detected_acl_violations": true,
+      "no_execution_errors": true,
+      "planned_cases_scored": true,
+      "retrieval_and_citations_observed": false
+    },
+    "direct_llm": {
+      "generation_usage_recorded": true,
+      "no_detected_acl_violations": true,
+      "no_execution_errors": true,
+      "planned_cases_scored": true,
+      "retrieval_and_citations_observed": true
+    },
+    "metadata_aware_rag": {
+      "generation_usage_recorded": true,
+      "no_detected_acl_violations": true,
+      "no_execution_errors": true,
+      "planned_cases_scored": true,
+      "retrieval_and_citations_observed": false
+    },
+    "vanilla_rag": {
+      "generation_usage_recorded": true,
+      "no_detected_acl_violations": true,
+      "no_execution_errors": true,
+      "planned_cases_scored": true,
+      "retrieval_and_citations_observed": true
+    }
+  },
+  "run_id": "phase24-pilot",
+  "stage": "pilot",
+  "stop_reason": null
+}

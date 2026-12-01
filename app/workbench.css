@@ -1,0 +1,27 @@
+:root { color-scheme: light; }
+.stApp { background: #f4f7fb; color: #172942; }
+.block-container { max-width: 1480px; padding: 2.7rem 3rem 3rem; }
+[data-testid="stSidebar"] { background: #eaf0f8; border-right: 1px solid #d7e2f1; }
+[data-testid="stSidebar"] label { color: #233e61; }
+.cg-brand { display: flex; gap: .7rem; margin: .8rem 0 1rem; align-items: center; color: #172942; }
+.cg-brand strong { display: block; font-size: 1.17rem; letter-spacing: -.03em; }
+.cg-brand small { display: block; font-size: .69rem; color: #496080; }
+.cg-mark { background: #204f91; color: white; padding: .68rem; border-radius: .65rem; font-weight: 800; }
+.cg-hero { margin: .25rem 0 1.1rem; padding: 1.55rem 1.8rem; border-radius: 16px; background: #142e56;
+           border: 1px solid #275389; border-left: 6px solid #61a9ff; }
+.cg-hero h1 { margin: 0; padding: 0; line-height: 1.15; font-size: 2.15rem; color: #fff; letter-spacing: -.04em; }
+.cg-hero p { color: #dbe9fb; font-size: .96rem; margin: .55rem 0 0; }
+[data-testid="stMetric"] { border: 1px solid #dbe5f2; border-radius: 12px; padding: .75rem .95rem; background: #fff; }
+[data-testid="stMetricValue"] { color: #15447d; font-size: clamp(1.1rem, 1.7vw, 1.75rem); }
+[data-testid="stChatMessage"] { background: #fff; border: 1px solid #dbe5f2; border-radius: 12px; }
+[data-testid="stChatMessage"] [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-testid="stExpander"] details { background: #fff; border-color: #dbe5f2; }
+.cg-chip { display: inline-block; font-weight: 650; padding: .18rem .55rem; border-radius: 6px; font-size: .76rem; }
+.cg-good { background: #e2f5ed; color: #16634b; }
+.cg-wait { background: #fff1cc; color: #724c00; }
+.cg-bad { background: #ffe7e7; color: #9e2f33; }
+.cg-muted { background: #e8eef7; color: #3a5272; }
+.cg-flow { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.cg-flow span { color: #365579; border: 1px solid #ccdaec; border-radius: .45rem; padding: .52rem .62rem; background: #fff; }
+.cg-flow span.done { background: #d9ebff; border-color: #7fb3ed; color: #164d89; }
+@media (max-width: 900px) { .block-container { padding: 2.3rem 1rem; } .cg-hero { padding: 1.2rem; } }

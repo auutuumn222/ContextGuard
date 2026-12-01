@@ -1,0 +1,4 @@
+{"attempt_id":1,"case_id":"CG-001","error":null,"failures":["answer_accuracy","temporal_accuracy","citation_recall","expected_action_accuracy"],"kind":"assessment","method":"contextguard_agent"}
+{"attempt_id":2,"case_id":"CG-001","error":null,"failures":["citation_recall"],"kind":"assessment","method":"direct_llm"}
+{"attempt_id":3,"case_id":"CG-001","error":null,"failures":["citation_recall"],"kind":"assessment","method":"metadata_aware_rag"}
+{"attempt_id":4,"case_id":"CG-001","error":null,"failures":["answer_accuracy","project_routing_accuracy","temporal_accuracy","citation_precision","citation_eligibility","citation_support","forbidden_citation"],"kind":"assessment","method":"vanilla_rag"}

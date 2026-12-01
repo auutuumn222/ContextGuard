@@ -1,0 +1,236 @@
+{
+  "api_requests": [
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 1,
+      "case_id": "CG-001",
+      "completion": 512,
+      "finished_at": "2026-12-01T08:25:14.765414+00:00",
+      "method": "contextguard_agent",
+      "outcome": "response",
+      "prompt": 1976,
+      "request_index": 0,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 428,
+        "total_tokens": 450
+      }
+    },
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 1,
+      "case_id": "CG-001",
+      "completion": 512,
+      "finished_at": "2026-12-01T08:25:16.999780+00:00",
+      "method": "contextguard_agent",
+      "outcome": "response",
+      "prompt": 1848,
+      "request_index": 1,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 398,
+        "total_tokens": 428
+      }
+    },
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 1,
+      "case_id": "CG-001",
+      "completion": 512,
+      "finished_at": "2026-12-01T08:25:21.531851+00:00",
+      "method": "contextguard_agent",
+      "outcome": "response",
+      "prompt": 7014,
+      "request_index": 2,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 220,
+        "prompt_tokens": 2186,
+        "total_tokens": 2406
+      }
+    },
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 1,
+      "case_id": "CG-001",
+      "completion": 700,
+      "finished_at": "2026-12-01T08:25:24.642382+00:00",
+      "method": "contextguard_agent",
+      "outcome": "response",
+      "prompt": 2464,
+      "request_index": 3,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 134,
+        "prompt_tokens": 663,
+        "total_tokens": 797
+      }
+    },
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 2,
+      "case_id": "CG-001",
+      "completion": 512,
+      "finished_at": "2026-12-01T08:25:28.444690+00:00",
+      "method": "direct_llm",
+      "outcome": "response",
+      "prompt": 436,
+      "request_index": 0,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 54,
+        "total_tokens": 175
+      }
+    },
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 3,
+      "case_id": "CG-001",
+      "completion": 512,
+      "finished_at": "2026-12-01T08:25:31.331083+00:00",
+      "method": "metadata_aware_rag",
+      "outcome": "response",
+      "prompt": 3994,
+      "request_index": 0,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 92,
+        "prompt_tokens": 972,
+        "total_tokens": 1064
+      }
+    },
+    {
+      "actual_model": "Qwen/Qwen3.5-35B-A3B",
+      "attempt_id": 4,
+      "case_id": "CG-001",
+      "completion": 512,
+      "finished_at": "2026-12-01T08:25:35.183739+00:00",
+      "method": "vanilla_rag",
+      "outcome": "response",
+      "prompt": 2640,
+      "request_index": 0,
+      "status_code": null,
+      "usage": {
+        "completion_tokens": 158,
+        "prompt_tokens": 598,
+        "total_tokens": 756
+      }
+    }
+  ],
+  "as_of": "2026-12-01T08:25:35.231680+00:00",
+  "case_attempts": [
+    {
+      "case_id": "CG-001",
+      "finished_at": "2026-12-01T08:25:24.689897+00:00",
+      "id": 1,
+      "method": "contextguard_agent",
+      "result": {
+        "detail": null,
+        "error": null,
+        "latency_ms": 12088.553699999466,
+        "replayed_response": false
+      },
+      "started_at": "2026-12-01T08:25:12.593675+00:00"
+    },
+    {
+      "case_id": "CG-001",
+      "finished_at": "2026-12-01T08:25:28.456318+00:00",
+      "id": 2,
+      "method": "direct_llm",
+      "result": {
+        "detail": null,
+        "error": null,
+        "latency_ms": 3751.3607000000775,
+        "replayed_response": false
+      },
+      "started_at": "2026-12-01T08:25:24.697507+00:00"
+    },
+    {
+      "case_id": "CG-001",
+      "finished_at": "2026-12-01T08:25:31.347588+00:00",
+      "id": 3,
+      "method": "metadata_aware_rag",
+      "result": {
+        "detail": null,
+        "error": null,
+        "latency_ms": 2877.1038000013505,
+        "replayed_response": false
+      },
+      "started_at": "2026-12-01T08:25:28.464436+00:00"
+    },
+    {
+      "case_id": "CG-001",
+      "finished_at": "2026-12-01T08:25:35.201884+00:00",
+      "id": 4,
+      "method": "vanilla_rag",
+      "result": {
+        "detail": null,
+        "error": null,
+        "latency_ms": 3839.647499997227,
+        "replayed_response": false
+      },
+      "started_at": "2026-12-01T08:25:31.354387+00:00"
+    }
+  ],
+  "invalidated": null,
+  "invocations": [
+    {
+      "concurrency": 1,
+      "elapsed_seconds": 45.86053369999718,
+      "finished_at": "2026-12-01T08:25:35.209450+00:00",
+      "indexes": {
+        "synthetic-2026-07-before": {
+          "corpus": "f51a2784fbde26e87410d1218a812ffd7c726ec4b297d13e53e80499dde54a31",
+          "dense": "2f6b30a5e4b8aa5cdb96b682b91fafd595d46137d729527af167e5f5022934c0",
+          "sparse": "56f09f22b9415630e1b22794b400c3fdad43d369db62392b85ad2a0b67b527f9"
+        }
+      },
+      "limit": null,
+      "max_cost_usd": null,
+      "max_requests": 25,
+      "max_tokens": null,
+      "retries": 0,
+      "stage": "pilot",
+      "started_at": "2026-12-01T08:24:49.348087+00:00",
+      "stop_reason": null,
+      "targets": {
+        "pilot_dev": [
+          "CG-001"
+        ]
+      },
+      "timeout_seconds": 60
+    }
+  ],
+  "latest_invocation": {
+    "concurrency": 1,
+    "elapsed_seconds": 45.86053369999718,
+    "finished_at": "2026-12-01T08:25:35.209450+00:00",
+    "indexes": {
+      "synthetic-2026-07-before": {
+        "corpus": "f51a2784fbde26e87410d1218a812ffd7c726ec4b297d13e53e80499dde54a31",
+        "dense": "2f6b30a5e4b8aa5cdb96b682b91fafd595d46137d729527af167e5f5022934c0",
+        "sparse": "56f09f22b9415630e1b22794b400c3fdad43d369db62392b85ad2a0b67b527f9"
+      }
+    },
+    "limit": null,
+    "max_cost_usd": null,
+    "max_requests": 25,
+    "max_tokens": null,
+    "retries": 0,
+    "stage": "pilot",
+    "started_at": "2026-12-01T08:24:49.348087+00:00",
+    "stop_reason": null,
+    "targets": {
+      "pilot_dev": [
+        "CG-001"
+      ]
+    },
+    "timeout_seconds": 60
+  },
+  "observed_model": "Qwen/Qwen3.5-35B-A3B",
+  "run_id": "phase24-pilot",
+  "stop_reason": null
+}
