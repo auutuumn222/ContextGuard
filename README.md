@@ -1,12 +1,32 @@
 # ContextGuard
 
-**A Knowledge Agent Harness for Dynamic Multi-Project Teams**
+「新商家完成首单后，单店补贴是多少？」
 
-面向动态多项目团队的可信知识问答 Agent Harness。
+这句话在演示里问了好几次。修订刚提交时，答案还是 **120 元**。负责人审批、跑完回归并发布后，回到同一个聊天窗口再问，答案变成了 **150 元**，引用也换成了新通知。按日期问 7 月 13 日的规则，还能查到旧版。回退后再问当前规则，答案恢复成 **120 元**。
 
-ContextGuard 面向同时维护多个项目的产品与运营团队。目标是让每次问答都遵守项目权限、知识生效时间与版本规则，并把实际支持结论的证据带回给用户。
+ContextGuard 是给同时负责多个项目的产品和运营团队做的知识问答工具。团队里的同事可以直接问业务规则，顺手点开引用核对原文。遇到项目说不清、资料不够或规则打架时，系统会视情况追问、说明证据不足，或者请负责人确认。
 
-Phase 4 将真实知识治理接入 Web 工作台。发布与回退通过同一后端生效，原有对话在下一轮使用当前正式快照。`v0.9.0-alpha` 保留为 Phase 4 集成前归档。发布结果和验收范围见 [Phase 4 验收报告](docs/phase4_v1_release.md)。
+V1.0 的真实浏览器演示用合成业务资料走完了这套流程。验收报告也保留了被门禁拦下的首轮回归，以及一次返回「证据不足」的历史查询。[V1.0 验收记录](docs/phase4_v1_release.md)
+
+## Web Demo
+
+想先看看问答页面，可以在 Windows PowerShell 里从仓库根目录运行下面两行。需要 Python 3.12 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。第一次加载 BGE 时需要已有缓存，或能访问 Hugging Face。
+
+```powershell
+uv sync --locked --extra retrieval --extra embedding --extra web
+.\scripts\web\start_demo.ps1 -Offline -Workspace web-demo-first-look
+```
+
+打开 [本地工作台](http://127.0.0.1:8501)，选「跨项目经理」，把开头的问题贴进去。点回答下方的引用可以看原始片段，切到 **Agent Trace** 可以看这轮问答是怎么找资料和核验答案的。离线问答使用 Fake LLM，检索使用本地 BGE 和 Qdrant。
+
+想亲手走一遍纠错、审批和发布，先按[真实模型配置](#真实模型配置)填写本地 `.env`，再用下面的第一条命令。第二条适合离线试用模拟审批界面。
+
+```powershell
+.\scripts\web\start_demo.ps1 -Workspace web-demo-my-release
+.\scripts\web\start_demo.ps1 -Offline -FakeGovernance -Workspace web-demo-qa
+```
+
+按 Ctrl+C 关闭。下次用同一个名字启动，还能看原来的治理记录和生效快照。想从头演示就换个新的 `web-demo-*` 名称。需要同时运行多个后端时，用不同的工作区和端口。[逐步演示指南](docs/demo_guide.md) · [后端健康检查](http://127.0.0.1:8765/health)
 
 ## 架构与技术栈
 
@@ -28,10 +48,11 @@ flowchart LR
     Evaluation --> Baselines[Direct LLM · Vanilla RAG · Metadata-aware RAG]
 ```
 
-- **时态与权限**。服务端绑定可信身份、项目、角色、知识快照及查询时点，先核准候选再检索。当前、历史及待确认知识各有证据资格。
-- **混合检索与回答核验**。CPU BGE 和 Qdrant local 负责向量检索，中文 BM25 负责关键词检索，RRF 合并排序。Evidence Engine 检查证据充分性及冲突，Context Builder 组装授权上下文，Answer Verification 核验引文与主张。
-- **有限步 Agent Runtime**。支持多轮澄清、项目切换、补检索、人工确认和带引用回答。模型动作通过策略校验，Trace 记录可观察动作和结果。
-- **工程栈**。Python 3.12、uv、Pydantic、HTTPX、SQLite、Sentence Transformers、FastAPI、Streamlit 和 pytest。
+- **先确定能查哪些资料。** 服务端根据身份、项目、角色和查询时间筛选候选。已生效的规则、历史版本和待确认的资料，各有自己的取证规则。
+- **找到资料后，还要核验答案。** 向量检索用 CPU BGE 和 Qdrant，关键词检索用中文 BM25，两路结果通过 RRF 合并。Evidence Engine 检查证据是否够用、有无冲突，回答生成后再核对引文是否支持结论。
+- **把关键步骤留在 Trace 里。** Agent 可以追问、切项目、补找证据或请人确认。Runtime 校验模型提议的动作，并记录实际执行的步骤和结果。
+
+Web 工作台用 FastAPI 和 Streamlit，知识和治理记录存于 SQLite。[总体架构](docs/architecture.md) · [数据契约](docs/contracts.md)
 
 ## 项目目录
 
@@ -59,7 +80,9 @@ uv run --locked pytest
 
 ## 真实模型配置
 
-需要真实调用时，复制 `.env.example` 为本地 `.env`，通过 `CONTEXTGUARD_LLM_API_KEY` 配置模型凭据。`CONTEXTGUARD_LLM_BASE_URL` 与 `CONTEXTGUARD_LLM_MODEL` 分别配置服务地址与模型。已验证的配置使用 ModelScope `https://api-inference.modelscope.cn/v1`、`Qwen/Qwen3.5-35B-A3B`、非流式、`CONTEXTGUARD_LLM_CHAT_TEMPLATE_ENABLE_THINKING=false`。CLI 用 JSON 动作，兼容纯文本 JSON。检索使用 CPU BGE。
+第一次配置时，把 `.env.example` 复制成 `.env`，填上你自己的 `CONTEXTGUARD_LLM_API_KEY`。模板里的地址和模型已经填好，验收用的是 ModelScope 的 `https://api-inference.modelscope.cn/v1` 和 `Qwen/Qwen3.5-35B-A3B`。需要改这两项时，分别设置 `CONTEXTGUARD_LLM_BASE_URL` 和 `CONTEXTGUARD_LLM_MODEL`。
+
+演示使用非流式请求，`CONTEXTGUARD_LLM_CHAT_TEMPLATE_ENABLE_THINKING=false`。CLI 使用 JSON 动作，也兼容纯文本 JSON。想单独确认模型能连通，可以先发一句简单问候。
 
 ```powershell
 uv run --locked --env-file .env python
@@ -75,9 +98,9 @@ with OpenAICompatibleLLMProvider(LLMSettings.from_env()) as provider:
     print(response.content)
 ```
 
-## Phase 2.0 本地验收
+## 从头检查知识库和索引
 
-以下 PowerShell 命令使用 Phase 0 的项目内 uv。使用全局 uv 的环境可去掉前两行，并把 `python -m uv` 换成 `uv`。第一次加载 BGE 需要模型缓存或访问 Hugging Face。
+如果你想单独跑知识导入、索引构建和冒烟测试，可以按下面的顺序执行。命令沿用项目内的 uv。已经安装全局 uv 的话，省略前两行，把 `python -m uv` 换成 `uv`。
 
 ```powershell
 $env:PYTHONPATH = Join-Path $PWD '.phase0-tools'
@@ -125,23 +148,11 @@ python -m uv run --locked --extra retrieval --extra embedding --extra web --env-
 
 四方法小规模开发 Pilot 使用 `scripts/experiments/run_baselines.py --run-id <ID> --output results/baselines/<ID> --pilot-case <开发题ID> --max-requests <剩余额度>`，前缀与真实 CLI 相同。续跑传 `--resume` 并复用相同配置。独立 Smoke 使用 `scripts/run_agent.py --smoke <文件>`，可用 `--prior-smoke <已完成记录>` 延续已用次数。
 
-## Web Demo
-
-在仓库根目录执行。先同步 `retrieval`、`embedding` 和 `web` 可选依赖。三个命令分别启动真实模型、离线问答和反馈审批测试模式。
-
-```powershell
-.\scripts\web\start_demo.ps1 -Workspace web-demo-my-release
-.\scripts\web\start_demo.ps1 -Offline
-.\scripts\web\start_demo.ps1 -Offline -FakeGovernance -Workspace web-demo-qa
-```
-
-默认 Streamlit 地址为 `http://127.0.0.1:8501`，FastAPI 健康检查为 `http://127.0.0.1:8765/health`。Web 包含知识问答、知识管理、反馈与审批及评测中心。启动参数、模式和截图见 [Phase 3B 验收](docs/phase3b_web.md)。
-
-真实模式从本地 `.env` 加载模型配置。每个并行后端使用不同的工作区和端口。换一个新的 `web-demo-*` 工作区即可从初始知识重新演示。使用同名工作区可恢复正式快照与治理状态。按 Ctrl+C 关闭。[网页操作指南](docs/demo_guide.md)
-
 ## 知识反馈与更新
 
-用户提交纠错并关联答复、Trace 和支持材料。知识负责人生成提案并人工审批，治理服务在私有分支构建候选快照和向量索引。候选通过确定性检查和真实 Agent 问答回归后，发布者切换服务指针。回退时重新核验并恢复已验收快照，审批、发布和回退均留审计事件。真实闭环可通过 [Phase 3A CLI](docs/phase3a_feedback.md#powershell-cli) 独立复现。
+如果发现回答用的是过期规则，可以直接在那条回答下提交纠错。负责人能看到原问题、回答、Trace 和支持材料，再决定是否审批。批准后，系统为候选版本单独构建快照和索引。
+
+候选要通过规则检查和真实问答回归，才能发布给查询端。如果发布后需要回退，系统会重新核验并恢复上一份已验收的快照。审批、发布和回退都有审计记录。也可以从命令行跑完整流程。[治理 CLI](docs/phase3a_feedback.md#powershell-cli)
 
 ## 测试与评测
 
@@ -152,21 +163,20 @@ uv run --locked --extra retrieval --extra embedding --env-file .env python scrip
 
 统一实验入口支持 Direct LLM、Vanilla RAG、Metadata-aware RAG 和 ContextGuard Agent Harness。`evaluator_v2` 分别记录答案、时态、证据引用与支持度、行为、路由和权限。开发 Pilot 使用独立输出目录。固定测试和更新回归保留独立题集，正式评测要求真实模型来源。实验参数见 [Phase 2C](docs/phase2c_baselines.md) 和 [Phase 2.4](docs/phase2_4_agent_integration.md)。
 
-## 已有真实验证
+## 目前跑到了哪一步
 
-| 范围 | 已观察结果 |
+| 范围 | 实际跑过的内容 |
 | --- | --- |
-| 模型兼容与 Agent | 已归档 ModelScope 能力探针和带引用问答、澄清及治理场景的真实 Smoke 记录。见 [Phase 2.3](docs/phase2_3_llm_integration.md) 和 [Phase 2.4](docs/phase2_4_agent_integration.md)。 |
-| 四方法开发 Pilot | 同一开发题比较四种方法。记录保留 Agent 的证据不足状态和 Metadata-aware RAG 的引文缺失。详见 [单题 Pilot 报告](results/baselines/phase24-pilot/summary.json)。 |
-| 治理闭环 | 合成商家规则待审批时为 120 元，发布后为 150 元，回退后恢复 120 元。历史规则仍为 120 元，无关项目结果为 20 元。见 [真实治理报告](results/regression/phase3a-live-20261201/report.json)。 |
-| Web Smoke | 真实模型完成 API 问答和澄清恢复，浏览器问答可查看实际引用与 Trace。见 [Web 运行记录](results/web-demo-live/web-smoke.json) 和 [浏览器验证](docs/phase3b_web.md#modelscope-问答)。 |
-| 工程测试 | Phase 4 集成前 205 项通过，集成后 209 项通过，均无跳过。 |
+| V1.0 浏览器演示 | 问答、纠错、审批、回归、发布和回退。首轮回归拦下了未通过核验的新版回答，重新审批后的五道真实问答回归全部通过。[V1.0 验收](docs/phase4_v1_release.md) |
+| 单题开发对比 | 用同一道开发题对比四种方法。Agent 返回证据不足，Metadata-aware RAG 的回答缺少可核对的引文。[单题 Pilot 报告](results/baselines/phase24-pilot/summary.json) |
+| 早期独立验证 | 已验证 ModelScope 接口、治理命令行闭环和 Web 问答及澄清恢复。[模型联测](docs/phase2_3_llm_integration.md) · [治理报告](results/regression/phase3a-live-20261201/report.json) · [Web 运行记录](results/web-demo-live/web-smoke.json) |
+| 工程测试 | Phase 4 集成前 205 项通过，集成后 209 项通过，两次均无跳过。 |
 
 ## 当前限制
 
-- Web 使用服务端模拟身份，只用于本地合成演示。可显式启动 Fake Governance 测试模式。真实发布门禁要求真实 Agent 回归。
-- 真实结果覆盖特定合成场景、Smoke 和单题开发 Pilot。正式全评测、固定测试集及正式更新回归尚未执行，当前没有正式问答准确率。
-- Qdrant local 由单进程持有。并行运行须独立工作区，Web 模拟身份和会话在进程重启后需要重新选择。
+- 网页里的角色是本地演示用的预设身份。正式发布仍需要经过真实 Agent 问答回归。
+- 目前的真机结果来自合成场景、冒烟测试和一个开发题。完整开发集、60 道固定测试题和 20 道正式更新回归题都留待 Phase 5，正式问答准确率尚未测定。
+- Qdrant local 由单进程持有，并行运行请用各自的工作区。重启后可以查看治理记录，聊天会话需要重新建立。
 
 ## 开发入口
 
