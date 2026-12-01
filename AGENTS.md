@@ -18,7 +18,7 @@
 | Phase 2B | `src/contextguard/harness/evidence/`、`src/contextguard/harness/context/`、`prompts/evidence/`、`tests/evidence/`、`scripts/evidence/`、`docs/phase2b_evidence.md` |
 | Phase 2C | `src/contextguard/evaluation/integration/`、`scripts/experiments/`、`tests/experiment_integration/`、`results/baselines/`、`docs/phase2c_baselines.md` |
 
-## 当前并行归属（Phase 3）
+## 历史归属（Phase 3，统一集成阶段可跨模块修改）
 
 | 阶段 | 可写路径 |
 | --- | --- |
@@ -30,6 +30,10 @@
 Runtime 与 Evidence Engine 通过公共 Protocol 和依赖注入组合。双方测试可各自注入替身，禁止直接导入对方尚未完成的实现。
 
 Phase 3 并行期间同时冻结 `application.py`、Runtime 与 Evidence Engine。3A 通过治理、快照发布契约开发，3B 通过 Web 服务契约开发，可显式注入 Fake Governance Service。二者使用独立 SQLite、索引和输出路径。各进程不得打开相同的 Qdrant local 目录。
+
+## Phase 4 集成与发布
+
+由统一窗口接线和验收。固定知识与评测数据只读。后端以独立工作区持有 SQLite、Qdrant、治理状态和 Trace。Streamlit 只调用本地 API。问答与候选回归透过同一 HTTP 请求账本计数。只在完整浏览器闭环、离线回归和安全审查通过时创建正式 V1 tag。提交后由用户决定是否推送。
 
 ## 工程约定
 

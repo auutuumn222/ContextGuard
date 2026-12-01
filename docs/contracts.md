@@ -110,3 +110,9 @@ Trace 标签由内部生成，使用短 ID 或静态工具名。只记录当前�
 | 回归及评测报告 | 回归需授权治理身份，评测报告只返回授权且已发布的内容。 |
 
 FastAPI 将身份解析为可信 `UserContext`。Streamlit 只通过授权服务调用核心功能。Phase 3B 可用明确标记的 Fake Governance Service 独立测试 UI。生产未接入治理时返回明确不可用状态。
+
+### Phase 4 Web 治理扩展
+
+真实 Web 问答的 metrics 带本轮 `snapshot_id`。旧答复、证据和 Trace 按原快照和原会话所有权取回。只在可信结果符合确认策略时保存事项，返回的 `confirmation_feedback_id` 指向持久化反馈。已批准或待处理的同类未解决规则可复用。
+
+`POST /feedback/{feedback_id}/proposal` 接收已登记的支持材料 ID 和预期基础快照。资料须与反馈所引的旧版及项目匹配。`POST /changes/{change_id}/{action}` 支持审核、构建、回归、发布、回退和失败重审，沿用治理层权限及状态校验。活跃候选任务返回实际处理中状态。发布与回退要求明确理由及预期快照。`GET /approvals` 提供受权确认、待审批、回归索引及审计。

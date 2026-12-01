@@ -14,6 +14,7 @@ from contextguard.contracts import (
     UserContext, WriteConflict,
 )
 from contextguard.knowledge.policy import is_effective
+from contextguard.feedback.feedback import FeedbackKind
 
 
 PRESETS = {
@@ -55,6 +56,7 @@ class Answer:
     evidence: dict[str, Evidence]
     conflicts: frozenset[str]
     projects: frozenset[str]
+    snapshot_id: str
 
 
 @dataclass
@@ -71,17 +73,24 @@ class Session:
 
 class WebService:
     def __init__(self, application, reports, *, governance: GovernanceService | None = None,
-                 governance_reader=None, serialize_turns=False):
+                 governance_reader=None, release_plan=None, serialize_turns=False):
         self.application = application
         self.reports = reports
         self.governance = governance
         self.governance_reader = governance_reader
+        self.release_plan = release_plan
+        self.jobs: dict[str, str] = {}
         self.sessions = {}
         self.answer_sessions = {}
         self._lock = Lock()
         self._turn_gate = Lock() if serialize_turns else nullcontext()
-        runtime = application.runtime
-        runtime.retrievers = {name: ObservedRetriever(item) for name, item in runtime.retrievers.items()}
+        if release_plan is None:
+            runtime = application.runtime
+            runtime.retrievers = {name: ObservedRetriever(item) for name, item in runtime.retrievers.items()}
+
+    @property
+    def catalog_ids(self):
+        return ((self.application.active_snapshot_id,) if self.release_plan else tuple(self.application.snapshots))
 
     def list_demo_identities(self):
         return tuple(DemoIdentity(preset_id=key, display_name=PRESETS[key]) for key in self.application.presets)
@@ -93,6 +102,9 @@ class WebService:
     def create_session(self, actor, *, project_id, snapshot_id):
         if project_id is not None and project_id not in self.list_projects(actor):
             raise AccessDenied()
+        if self.release_plan:
+            if snapshot_id != self.application.active_snapshot_id:
+                raise WriteConflict("the serving snapshot changed")
         self.snapshot(actor, snapshot_id)
         session_id = uuid4().hex
         identity = actor.model_copy(update={"session_id": session_id, "current_project": project_id})
@@ -116,6 +128,8 @@ class WebService:
             self.sessions.pop(session_id, None)
             for trace_id in session.answers:
                 self.answer_sessions.pop(trace_id, None)
+            if self.release_plan:
+                self.application.forget(session.actor)
 
     def _turn(self, session, query, as_of, *, clarification=False):
         if session.closed:
@@ -131,7 +145,11 @@ class WebService:
         token = _CAPTURE.set(captured)
         try:
             with self._turn_gate:
-                result = self.application.run(request, session.snapshot_id)
+                if self.release_plan:
+                    session.snapshot_id = self.application.active_snapshot_id
+                    result = self.application.run(request, session.snapshot_id, wrap=ObservedRetriever)
+                else:
+                    result = self.application.run(request, session.snapshot_id)
         finally:
             _CAPTURE.reset(token)
 
@@ -171,6 +189,7 @@ class WebService:
             )
         }) for event in result.trace)
         metrics = {
+            "snapshot_id": session.snapshot_id,
             "latency_ms": result.latency_ms,
             "model_calls": result.model_calls if trace else None,
             "retrieval_ms": result.retrieval_ms if any(
@@ -184,7 +203,32 @@ class WebService:
         if raw.status not in {ResponseStatus.ERROR, ResponseStatus.ACCESS_DENIED}:
             session.pending_at = as_of if raw.status == ResponseStatus.NEEDS_CLARIFICATION else None
             session.pending_query = original if session.pending_at is not None else None
-        answer = Answer(*original, response, trace, metrics, evidence, frozenset(conflicts & evidence.keys()), scopes)
+        if self.release_plan and response.status not in {
+            ResponseStatus.ERROR, ResponseStatus.ACCESS_DENIED, ResponseStatus.NEEDS_CLARIFICATION
+        }:
+            receipt = request.model_copy(update={"query": original[0], "as_of": as_of})
+            self.governance.register_turn(receipt, response, snapshot_id=session.snapshot_id,
+                                          evidence_ids=frozenset(evidence))
+            if len(scopes) <= 1:
+                project = next(iter(scopes), None)
+                relevant = {key for key, ev in evidence.items() if ev.project_id in (project, None)}
+                pending = {key for key in relevant if evidence[key].eligibility == "pending_background"}
+                kind, issue, ids = None, None, ()
+                if response.status == ResponseStatus.NEEDS_CONFIRMATION:
+                    kind = FeedbackKind.CONFLICT
+                    issue, ids = "请负责人核对相互冲突的正式规则及来源权威性。", conflicts & relevant
+                elif response.status == ResponseStatus.INSUFFICIENT_EVIDENCE and pending:
+                    kind = FeedbackKind.UNCLEAR_STATUS
+                    issue, ids = "当前规则和待确认变化需要负责人核对。", pending
+                if kind and ids:
+                    saved = self.governance.capture_confirmation(
+                        actor=session.actor, trace_id=response.trace_id, project_id=project,
+                        kind=kind, issue=issue, evidence_ids=ids,
+                    )
+                    response.metadata["confirmation_feedback_id"] = saved.feedback_id
+        answer = Answer(original[0], request.query_id if self.release_plan else original[1],
+                        response, trace, metrics, evidence, frozenset(conflicts & evidence.keys()), scopes,
+                        session.snapshot_id)
         session.answers[response.trace_id] = answer
         with self._lock:
             self.answer_sessions[response.trace_id] = session.actor.session_id
@@ -221,11 +265,13 @@ class WebService:
         item = answer.evidence.get(evidence_id)
         if item is None:
             raise RecordNotFound()
-        self.knowledge_record(actor, session.snapshot_id, item.knowledge_id)
+        self.knowledge_record(actor, answer.snapshot_id, item.knowledge_id)
         return item
 
     def snapshot(self, actor, snapshot_id):
         self.list_projects(actor)
+        if self.release_plan:
+            return self.application.served(snapshot_id)
         try:
             return self.application.snapshots[snapshot_id]
         except KeyError:
@@ -242,6 +288,9 @@ class WebService:
     def list_knowledge(self, actor, *, snapshot_id, project_id):
         projects = self.list_projects(actor) if project_id is None else frozenset({project_id})
         ids = self._grant(actor, snapshot_id, projects, datetime.now(UTC))
+        if self.release_plan:
+            return tuple(item for item in self.application.knowledge.list_records(snapshot_id=snapshot_id)
+                         if item.knowledge_id in ids)
         return tuple(item for key, item in self.snapshot(actor, snapshot_id).corpus.records.items() if key in ids)
 
     def knowledge_record(self, actor, snapshot_id, knowledge_id):
@@ -254,11 +303,19 @@ class WebService:
         visible = {item.knowledge_id for item in self.list_knowledge(actor, snapshot_id=snapshot_id, project_id=None)}
         if knowledge_id not in visible:
             raise RecordNotFound()
-        rows = self.application.knowledge.repository.version_history(knowledge_id, snapshot_id=snapshot_id)
+        repository = (self.application.knowledge._repository(snapshot_id) if self.release_plan
+                      else self.application.knowledge.repository)
+        rows = repository.version_history(knowledge_id, snapshot_id=snapshot_id)
         return tuple(item for item in rows if item.knowledge_id in visible)
 
     def snapshot_info(self, actor, snapshot_id, *, as_of, project_id=None):
+        if self.release_plan:
+            with self.application.open_snapshot(snapshot_id) as resources:
+                return self._snapshot_info(actor, snapshot_id, resources, as_of, project_id)
         resources = self.snapshot(actor, snapshot_id)
+        return self._snapshot_info(actor, snapshot_id, resources, as_of, project_id)
+
+    def _snapshot_info(self, actor, snapshot_id, resources, as_of, project_id):
         rows = self.list_knowledge(actor, snapshot_id=snapshot_id, project_id=project_id)
         ids = {item.knowledge_id for item in rows}
         content_id = resources.corpus.content_id
@@ -299,20 +356,110 @@ class WebService:
             raise AccessDenied()
         return self.governance_service(actor).submit(feedback, actor=actor)
 
+    def submit_real_feedback(self, actor, session, answer, record, evidence_ids, category, material_id):
+        kind = {"知识过期": FeedbackKind.OUTDATED, "证据不足": FeedbackKind.MISSING}.get(
+            category, FeedbackKind.WRONG_ANSWER,
+        )
+        if material_id:
+            material = self.release_plan.material(actor)
+            if material_id != material["id"] or record.project_id != self.release_plan.old.project_id:
+                raise AccessDenied()
+            if not any(answer.evidence[key].knowledge_id == self.release_plan.old.knowledge_id
+                       for key in evidence_ids):
+                raise WriteConflict("support material requires the related earlier cited version")
+            record = record.model_copy(update={
+                "evidence_uris": (*record.evidence_uris, material["source_uri"]),
+                "previous_knowledge_id": self.release_plan.old.knowledge_id,
+            })
+        return self.governance.submit(record, actor=session.actor, kind=kind, evidence_ids=evidence_ids)
+
+    def real_queue(self, actor):
+        governance = self.governance_service(actor, review=True)
+        feedback = []
+        for item in governance.list_pending_feedback(actor):
+            try:
+                detail = governance.feedback_detail(item["feedback_id"], actor=actor)
+            except (AccessDenied, RecordNotFound):
+                continue
+            feedback.append({
+                "record": detail["record"], "question": detail["query"]["query"],
+                "answer": detail["original_response"]["answer"], "snapshot": detail["snapshot_id"],
+                "original_rules": [self.knowledge_record(actor, detail["snapshot_id"], key).model_dump(
+                    mode="json", exclude={"allowed_roles", "authority_level"}
+                ) for key in detail["knowledge_ids"]],
+                "evidence_ids": detail["evidence_ids"],
+            })
+        confirmations = [{
+            "id": item["confirmation_id"] or item["record"]["feedback_id"],
+            "feedback_id": item["record"]["feedback_id"], "recorded_at": item["record"]["created_at"],
+            "question": item["query"]["query"], "answer": item["original_response"]["answer"],
+            "trace_id": item["record"]["original_trace_id"], "snapshot": item["snapshot_id"],
+            "status": item["record"]["status"], "reason": item["record"]["correction"],
+            "evidence_ids": item["evidence_ids"], "evidence": [],
+        } for item in governance.list_confirmations(actor)]
+        with self._lock:
+            jobs = dict(self.jobs)
+        changes, publications = self.list_pending_changes(actor), self.list_publications(actor)
+        visible = {item.change_id for item in (*changes, *publications)}
+        return {"feedback": feedback, "confirmations": confirmations, "changes": changes,
+                "publications": publications, "audit": governance.audit_history(actor),
+                "jobs": {key: jobs[key] for key in visible & jobs.keys()}}
+
+    def change_action(self, actor, change_id, action, *, reason=None, expected_snapshot_id=None):
+        if not self.release_plan:
+            raise GovernanceUnavailable()
+        governance = self.governance_service(actor, review=True)
+        change = governance.get_change(change_id, actor=actor)
+        with self._lock:
+            if change_id in self.jobs:
+                raise WriteConflict("operation already in progress")
+            self.jobs[change_id] = action
+        try:
+            if action == "review_approve" or action == "review_reject":
+                return governance.review_change(change_id, actor=actor, approved=action == "review_approve",
+                                                at=datetime.now(UTC), note=reason)
+            if action == "prepare":
+                governance.release.prepare(actor=actor, change=change)
+                return governance.get_change(change_id, actor=actor)
+            if action == "validate":
+                with self._turn_gate:
+                    return governance.validate_change(change_id, actor=actor)
+            if action == "reopen":
+                return governance.reopen_failed(change_id, actor=actor, reason=reason or "")
+            if not expected_snapshot_id or not reason:
+                raise ValueError("publish and rollback require explicit snapshot and reason")
+            if action == "publish":
+                if expected_snapshot_id != change.base_snapshot_id:
+                    raise WriteConflict("publication base has changed")
+                return governance.release.activate(actor=actor, change=change, reason=reason)
+            if action == "rollback":
+                return governance.release.rollback(actor=actor, change_id=change_id,
+                                                   expected_snapshot_id=expected_snapshot_id, reason=reason)
+            raise ValueError("unknown change operation")
+        finally:
+            with self._lock:
+                self.jobs.pop(change_id, None)
+
     def list_pending_changes(self, actor):
         self.governance_service(actor, review=True)
+        if self.release_plan:
+            return self.governance.list_pending_changes(actor)
         if self.governance_reader is None:
             raise GovernanceUnavailable()
         return self.governance_reader.pending(actor)
 
     def list_publications(self, actor):
         self.governance_service(actor, review=True)
+        if self.release_plan:
+            return self.governance.list_publications(actor)
         if self.governance_reader is None:
             raise GovernanceUnavailable()
         return self.governance_reader.publications(actor)
 
     def get_regression_result(self, actor, *, report_id):
         self.governance_service(actor, review=True)
+        if self.release_plan:
+            return self.governance.get_regression_result(actor, report_id=report_id)
         if self.governance_reader is None:
             raise GovernanceUnavailable()
         return self.governance_reader.regression(actor, report_id)
@@ -351,7 +498,7 @@ class WebService:
             role = row.pop("role")
             ids = set(row.pop("knowledge_ids"))
             visible = report_projects is not None and set(report_projects) <= projects
-            if visible and snapshot_id in self.application.snapshots:
+            if visible and snapshot_id in self.catalog_ids:
                 allowed = {record.knowledge_id for record in self.list_knowledge(
                     actor, snapshot_id=snapshot_id, project_id=None,
                 )}

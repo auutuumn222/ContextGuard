@@ -6,7 +6,7 @@
 
 ContextGuard 面向同时维护多个项目的产品与运营团队。目标是让每次问答都遵守项目权限、知识生效时间与版本规则，并把实际支持结论的证据带回给用户。
 
-当前为 Phase 3 预发布开发快照。Phase 0、Phase 1A/B/C、Phase 2.0、Phase 2A/B/C、Phase 2.3、Phase 2.4 和 Phase 3A/3B 已完成各阶段开发。Phase 3A 治理闭环和 Phase 3B Web Demo 已独立验证，Phase 4 尚未统一集成。`v0.9.0-alpha` 是该阶段快照的归档版本号。
+Phase 4 将真实知识治理接入 Web 工作台。发布与回退通过同一后端生效，原有对话在下一轮使用当前正式快照。`v0.9.0-alpha` 保留为 Phase 4 集成前归档。发布结果和验收范围见 [Phase 4 验收报告](docs/phase4_v1_release.md)。
 
 ## 架构与技术栈
 
@@ -130,12 +130,14 @@ python -m uv run --locked --extra retrieval --extra embedding --extra web --env-
 在仓库根目录执行。先同步 `retrieval`、`embedding` 和 `web` 可选依赖。三个命令分别启动真实模型、离线问答和反馈审批测试模式。
 
 ```powershell
-.\scripts\web\start_demo.ps1
+.\scripts\web\start_demo.ps1 -Workspace web-demo-my-release
 .\scripts\web\start_demo.ps1 -Offline
 .\scripts\web\start_demo.ps1 -Offline -FakeGovernance -Workspace web-demo-qa
 ```
 
 默认 Streamlit 地址为 `http://127.0.0.1:8501`，FastAPI 健康检查为 `http://127.0.0.1:8765/health`。Web 包含知识问答、知识管理、反馈与审批及评测中心。启动参数、模式和截图见 [Phase 3B 验收](docs/phase3b_web.md)。
+
+真实模式从本地 `.env` 加载模型配置。每个并行后端使用不同的工作区和端口。换一个新的 `web-demo-*` 工作区即可从初始知识重新演示。使用同名工作区可恢复正式快照与治理状态。按 Ctrl+C 关闭。[网页操作指南](docs/demo_guide.md)
 
 ## 知识反馈与更新
 
@@ -158,11 +160,11 @@ uv run --locked --extra retrieval --extra embedding --env-file .env python scrip
 | 四方法开发 Pilot | 同一开发题比较四种方法。记录保留 Agent 的证据不足状态和 Metadata-aware RAG 的引文缺失。详见 [单题 Pilot 报告](results/baselines/phase24-pilot/summary.json)。 |
 | 治理闭环 | 合成商家规则待审批时为 120 元，发布后为 150 元，回退后恢复 120 元。历史规则仍为 120 元，无关项目结果为 20 元。见 [真实治理报告](results/regression/phase3a-live-20261201/report.json)。 |
 | Web Smoke | 真实模型完成 API 问答和澄清恢复，浏览器问答可查看实际引用与 Trace。见 [Web 运行记录](results/web-demo-live/web-smoke.json) 和 [浏览器验证](docs/phase3b_web.md#modelscope-问答)。 |
-| 工程测试 | 当前合并工作区的离线测试共 205 项通过。 |
+| 工程测试 | Phase 4 集成前 205 项通过，集成后 209 项通过，均无跳过。 |
 
 ## 当前限制
 
-- Web 使用服务端模拟身份。离线 Fake Governance 模式可独立验证反馈审批，真实治理、发布后的长会话重绑定和 Runtime 回执自动登记待 Phase 4 接线。
+- Web 使用服务端模拟身份，只用于本地合成演示。可显式启动 Fake Governance 测试模式。真实发布门禁要求真实 Agent 回归。
 - 真实结果覆盖特定合成场景、Smoke 和单题开发 Pilot。正式全评测、固定测试集及正式更新回归尚未执行，当前没有正式问答准确率。
 - Qdrant local 由单进程持有。并行运行须独立工作区，Web 模拟身份和会话在进程重启后需要重新选择。
 

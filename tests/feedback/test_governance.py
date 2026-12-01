@@ -5,7 +5,8 @@ from threading import Barrier
 import pytest
 
 from contextguard.contracts import (
-    AccessDenied, AgentResponse, BackendError, FeedbackRecord, KnowledgeRecord, ModelOrigin, QueryRequest,
+    AccessDenied, AgentResponse, BackendError, FeedbackRecord, KnowledgeRecord, ModelError, ModelErrorCode,
+    ModelOrigin, QueryRequest,
     RecordNotFound, RetrievalRequest, UserContext, WriteConflict,
 )
 from contextguard.feedback.artifacts import SnapshotArtifacts
@@ -233,6 +234,23 @@ def test_regression_failure_and_index_failure_leave_active_unchanged(setup, monk
     assert setup.get_regression_result(actor("reviewer"), report_id=failed.regression_report_id)["error"] == (
         "candidate_build_failed"
     )
+    assert setup.active_snapshot_id == "initial"
+
+
+@pytest.mark.parametrize("code,http_status", [(ModelErrorCode.TIMEOUT, None), (ModelErrorCode.API_STATUS, 429)])
+def test_provider_failure_blocks_candidate_release(setup, code, http_status):
+    def unavailable(*_):
+        raise ModelError(code, status_code=http_status)
+
+    _, change = stage(setup)
+    approve(setup, change)
+    setup.require_agent_regression = True
+    setup.agent_regression = unavailable
+    failed = setup.validate_change(change.change_id, actor=actor("reviewer"))
+    report = setup.get_regression_result(actor("reviewer"), report_id=failed.regression_report_id)
+    assert failed.status == "failed" and not report["passed"]
+    with pytest.raises(WriteConflict):
+        setup.release.activate(actor=actor("publisher"), change=failed)
     assert setup.active_snapshot_id == "initial"
 
 

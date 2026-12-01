@@ -2,7 +2,7 @@
 param(
     [switch] $Offline,
     [switch] $FakeGovernance,
-    [ValidateRange(1,30)][int] $MaxRequests = 30,
+    [ValidateRange(1,100)][int] $MaxRequests = 100,
     [ValidateRange(1024,65535)][int] $ApiPort = 8765,
     [ValidateRange(1024,65535)][int] $WebPort = 8501,
     [ValidatePattern('^web-demo[A-Za-z0-9_-]*$')][string] $Workspace = 'web-demo'

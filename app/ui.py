@@ -9,7 +9,7 @@ import streamlit as st
 
 
 API = f"http://127.0.0.1:{int(os.getenv('CONTEXTGUARD_WEB_API_PORT', '8765'))}"
-AS_OF = "2026-07-15T09:00:00+08:00"
+AS_OF = "2026-07-20T09:00:00+08:00"
 PAGES = ("知识问答", "知识管理", "反馈与审批", "评测中心")
 PROJECTS = {"merchant_growth": "商家增长", "creator_marketing": "达人营销", "user_growth": "用户增长"}
 ROLES = {"project_manager": "跨项目经理", "operator": "运营", "knowledge_maintainer": "知识负责人"}
@@ -50,7 +50,7 @@ def api(method, path, *, body=None, params=None, auth=True):
     try:
         response = httpx.request(
             method, API + path, headers={"Authorization": f"Bearer {token}"} if token else {},
-            json=body, params=params, timeout=140, trust_env=False,
+            json=body, params=params, timeout=360, trust_env=False,
         )
     except httpx.RequestError:
         raise ApiError("本地后端连接失败或请求超时。") from None
@@ -91,12 +91,15 @@ def header(title, text):
                 unsafe_allow_html=True)
 
 
+_CHAT_KEYS = ("session", "turns", "panel_trace", "current_project", "session_config", "open_evidence",
+              "awaiting_clarification")
+
+
 def reset_session(*, disconnect=False):
     old = st.session_state.get("session")
     if old and not disconnect:
         api("DELETE", f"/sessions/{old}")
-    for key in ("session", "turns", "panel_trace", "current_project", "session_config", "open_evidence",
-                "awaiting_clarification"):
+    for key in _CHAT_KEYS:
         st.session_state.pop(key, None)
 
 
@@ -112,11 +115,17 @@ def sidebar(health, presets):
     preset = st.sidebar.selectbox("当前身份", list(names), format_func=names.get)
     if st.sidebar.button("重新连接身份", width="stretch"):
         reset_session(disconnect=True)
-        for key in ("identities", "identity", "preset"):
+        for key in ("identities", "identity", "preset", "identity_chats"):
             st.session_state.pop(key, None)
         st.rerun()
     if st.session_state.get("preset") != preset or "identity" not in st.session_state:
-        reset_session()
+        chats = st.session_state.setdefault("identity_chats", {})
+        previous = st.session_state.get("preset")
+        if previous:
+            chats[previous] = {key: st.session_state[key] for key in _CHAT_KEYS if key in st.session_state}
+        reset_session(disconnect=True)
+        for key, value in chats.get(preset, {}).items():
+            st.session_state[key] = value
         identities = st.session_state.setdefault("identities", {})
         if preset not in identities:
             identities[preset] = api("POST", "/identities", body={"preset_id": preset}, auth=False)
@@ -132,8 +141,14 @@ def sidebar(health, presets):
     as_of = st.sidebar.text_input("业务查询时点", AS_OF, help="ISO 8601，包含秒和时区。")
     snapshots = api("GET", "/snapshots", params={"as_of": as_of})
     snapshots.sort(key=lambda item: (item["id"].endswith("-after"), item["id"]), reverse=True)
-    snapshot = st.sidebar.selectbox("知识快照", [item["id"] for item in snapshots])
-    if st.session_state.get("session_config") not in {None, (project, snapshot, as_of)}:
+    if health["governance"] == "real":
+        snapshot = snapshots[0]["id"]
+        st.sidebar.caption(f"当前正式快照 · {snapshot}")
+        config = (project, "follow_active")
+    else:
+        snapshot = st.sidebar.selectbox("知识快照", [item["id"] for item in snapshots])
+        config = (project, snapshot, as_of)
+    if st.session_state.get("session_config") not in {None, config}:
         reset_session()
     current = st.session_state.get("current_project", project)
     st.sidebar.caption("当前项目 · " + (project_name(current) if current else "待确认 / 全局"))
@@ -186,16 +201,25 @@ def feedback_form(session, turn, governance):
             st.info("请按单项目提交纠错。")
         elif governance == "fake":
             st.warning("治理演示替身 · 只在当前进程保存")
+        material = None
+        if governance == "real" and any(
+            cite["source_uri"].endswith("/m_subsidy-v1.md") for cite in response["citations"]
+        ):
+            material = api("GET", "/feedback/support-material")
+            st.caption(f"演示支持材料 · {material['source_uri']}")
         with st.form("feedback_" + response["trace_id"]):
             category = st.selectbox("反馈类型", ["回答正确", "回答有误", "知识过期", "证据不足", "提交纠错"],
-                                    disabled=locked)
+                                    index=4, disabled=locked)
             correction = st.text_area("修改建议", max_chars=4000, disabled=locked)
-            evidence = st.multiselect("关联证据", [item["id"] for item in turn["evidence"]], disabled=locked)
+            evidence = st.multiselect("关联证据", [item["id"] for item in turn["evidence"]],
+                                      default=[item["evidence_id"] for item in response["citations"]], disabled=locked)
+            attach = st.checkbox("附上已验证的修订通知") if material else False
             if st.form_submit_button("提交反馈", disabled=locked):
                 try:
                     saved = api("POST", f"/sessions/{session}/feedback", body={
                         "trace_id": response["trace_id"], "category": category,
                         "correction": correction.strip() or None, "evidence_ids": evidence,
+                        "material_id": material["id"] if attach else None,
                     })
                     st.success(f"反馈已登记 · {saved['feedback_id']}")
                 except ApiError as exc:
@@ -209,6 +233,7 @@ def evidence_panel(path, turn):
     cols[1].metric("模型调用", metrics["model_calls"] if metrics["model_calls"] is not None else "未记录")
     cols[2].metric("已引用", metrics["citations"])
     usage = metrics.get("usage") or {}
+    st.caption("本轮快照 · " + metrics["snapshot_id"])
     st.caption(f"检索 {duration(metrics['retrieval_ms'])} · Token Usage {usage.get('total_tokens', '未记录')}")
     if usage:
         st.caption(f"输入 {usage['prompt_tokens']} · 输出 {usage['completion_tokens']}")
@@ -293,7 +318,8 @@ def chat_page(project, snapshot, as_of, health):
             if session is None:
                 session = api("POST", "/sessions", body={"project_id": project, "snapshot_id": snapshot})["id"]
                 st.session_state.session = session
-                st.session_state.session_config = (project, snapshot, as_of)
+                st.session_state.session_config = ((project, "follow_active") if health["governance"] == "real"
+                                                   else (project, snapshot, as_of))
             with st.spinner("Agent 请求处理中…"):
                 suffix = "clarification" if pending else "chat"
                 body = {"reply": question} if pending else {"query": question, "as_of": as_of}
@@ -369,6 +395,10 @@ def knowledge_page(snapshot, as_of, snapshots):
                         st.caption(f"{row['source_type']} · 记录更新于 {timestamp(row['updated_at'])}")
                         st.text(row["source_uri"])
                         st.text(row["content"])
+                        if st.checkbox("查看实际分块", key=f"chunks-{row['knowledge_id']}"):
+                            for chunk in api("GET", f"/knowledge/{snapshot}/{row['knowledge_id']}/chunks"):
+                                st.caption(chunk["chunk_id"])
+                                st.text(chunk["content"])
     with snapshot_tab:
         st.caption("快照决定可见版本，业务查询时点决定规则是否适用。")
         for item in snapshots:
@@ -411,10 +441,10 @@ def governance_page(health):
                     st.text(record["review_note"])
     if tabs:
         with tabs[1]:
-            review_panel()
+            review_panel(health)
 
 
-def review_panel():
+def review_panel(health):
     data = api("GET", "/approvals")
     st.subheader("待确认请求")
     if not data["confirmations"]:
@@ -424,6 +454,10 @@ def review_panel():
             st.text(item["question"])
             if item["answer"]:
                 st.text(item["answer"])
+            if item.get("status"):
+                st.caption(f"{item['status']} · {item['snapshot']} · Trace {item['trace_id']}")
+                st.text(item["reason"])
+                st.code("\n".join(item["evidence_ids"]), language=None)
             for evidence in item["evidence"]:
                 st.caption(f"{evidence['knowledge_id']} · {evidence['version']}")
                 st.text(evidence["content"])
@@ -445,10 +479,22 @@ def review_panel():
             if item["evidence_ids"]:
                 st.code("\n".join(item["evidence_ids"]), language=None)
             if record["status"] == "submitted":
+                if health["governance"] == "real" and any(
+                    uri.endswith("/m_subsidy-v2.md") for uri in record["evidence_uris"]
+                ):
+                    material = api("GET", "/feedback/support-material")
+                    st.text(material["source_uri"])
+                    st.text(material["content"])
+                    if st.button("创建知识修订提案", key=f"proposal-{record['feedback_id']}"):
+                        api("POST", f"/feedback/{record['feedback_id']}/proposal", body={
+                            "material_id": material["id"], "expected_snapshot_id": health["active_snapshot_id"],
+                        })
+                        st.rerun()
                 with st.form("review_" + record["feedback_id"]):
-                    approved = st.radio("审批决定", ["批准", "拒绝"], horizontal=True) == "批准"
+                    approved = (st.radio("审批决定", ["批准", "拒绝"], horizontal=True) == "批准"
+                                if health["governance"] == "fake" else False)
                     note = st.text_area("审批理由", max_chars=4000)
-                    if st.form_submit_button("提交审核"):
+                    if st.form_submit_button("提交审核" if health["governance"] == "fake" else "拒绝反馈"):
                         try:
                             api("POST", f"/approvals/{record['feedback_id']}", body={
                                 "approved": approved, "note": note, "expected_updated_at": record["updated_at"],
@@ -461,11 +507,46 @@ def review_panel():
     if not changes:
         st.caption("暂无候选快照、回归报告、正式发布或回退记录。")
     for change in changes.values():
-        with st.expander(f"{change['change_id']} · {STATES.get(change['status'], change['status'])}"):
+        with st.expander(f"{change['change_id']} · {STATES.get(change['status'], change['status'])}", expanded=True):
             st.write(change.get("candidate") or "候选快照尚未准备")
             st.caption(f"基础快照 {change['base_snapshot_id']} · 审计 {change['audit_event_id']}")
             if change.get("regression_report_id"):
-                st.json(api("GET", f"/regression/{change['regression_report_id']}"))
+                report = api("GET", f"/regression/{change['regression_report_id']}")
+                st.write("真实回归结果 · " + ("通过" if report["passed"] else "未通过"))
+                st.json(report, expanded=False)
+            if health["governance"] == "real":
+                change_buttons(change, data.get("jobs", {}))
+    if data.get("audit"):
+        st.subheader("治理审计")
+        for event in reversed(data["audit"]):
+            st.write(event)
+
+
+def change_buttons(change, jobs):
+    key, status = change["change_id"], change["status"]
+    if key in jobs:
+        st.info(f"后端正在执行 {jobs[key]}")
+        return
+    actions = {
+        "pending": [("review_approve", "批准变更"), ("review_reject", "拒绝变更")],
+        "approved": [("validate", "执行真实回归")] if change["candidate"] else [("prepare", "构建候选快照及索引")],
+        "validated": [("publish", "发布候选快照")], "published": [("rollback", "执行受控回退")],
+        "failed": [("reopen", "重新提交审批")],
+    }.get(status, [])
+    if not actions:
+        return
+    reason = st.text_input("操作理由", key=f"reason-{key}") if status != "approved" else None
+    confirmed = (st.checkbox("确认切换正式知识快照", key=f"confirm-{status}-{key}")
+                 if status in {"validated", "published"} else True)
+    for action, label in actions:
+        if st.button(label, key=f"{action}-{key}", disabled=not confirmed or reason == ""):
+            with st.spinner(f"{label}处理中…"):
+                api("POST", f"/changes/{key}/{action}", body={
+                    "reason": reason, "expected_snapshot_id": (
+                        change["candidate"]["snapshot_id"] if action == "rollback" else change["base_snapshot_id"]
+                    ),
+                })
+            st.rerun()
 
 
 METHODS = {"direct_llm": "Direct LLM", "vanilla_rag": "Vanilla RAG", "metadata_aware_rag": "Metadata-aware RAG",

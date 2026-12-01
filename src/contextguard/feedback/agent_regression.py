@@ -60,11 +60,13 @@ class AgentRegression:
     def __init__(self, provider, trace, plan, *, record_case):
         self.provider = provider
         self.trace = trace
+        self.recorder = trace
         self.plan = plan
         self.record_case = record_case
 
     def __call__(self, artifacts, resources, before, after):
         app = AgentApplication(artifacts, resources, self.provider, self.trace)
+        app.runtime.recorder = self.recorder
         try:
             runner = AgentEvaluationRunner(app)
             checks = self.plan(resources, before, after)

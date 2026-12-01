@@ -57,7 +57,7 @@ def main():
     parser.add_argument("--api-port", type=int, default=8765)
     parser.add_argument("--web-port", type=int, default=8501)
     parser.add_argument("--workspace", default="web-demo")
-    parser.add_argument("--max-requests", type=int, default=30, choices=range(1, 31))
+    parser.add_argument("--max-requests", type=int, default=100, choices=range(1, 101))
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--fake-governance", action="store_true")
     args = parser.parse_args()

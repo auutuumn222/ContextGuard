@@ -220,6 +220,18 @@ class FeedbackIntake:
                         raise RecordNotFound("feedback sources are unavailable")
             return {
                 **raw, "query": turn["query"], "original_response": turn["response"],
-                "snapshot_id": turn["snapshot_id"],
+                "snapshot_id": turn["snapshot_id"], "session_id": turn["identity"]["session_id"],
                 "knowledge_ids": sorted({turn["evidence"][ev] for ev in raw["evidence_ids"]}),
             }
+
+    def list_confirmations(self, actor: UserContext):
+        with self.store.transaction() as db:
+            items = [(self._feedback_record(raw), raw) for raw in db.rows("feedback")
+                     if raw.get("confirmation_id") or raw["kind"] in {
+                         FeedbackKind.UNCLEAR_AUTHORITY, FeedbackKind.UNCLEAR_STATUS
+                     }]
+        for record, _ in items:
+            try:
+                yield self.feedback_detail(record.feedback_id, actor=actor)
+            except (AccessDenied, RecordNotFound):
+                continue

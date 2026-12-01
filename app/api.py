@@ -48,12 +48,23 @@ class FeedbackInput(ContractModel):
     category: Category
     correction: Question | None = None
     evidence_ids: tuple[Identifier, ...] = Field(default=(), max_length=20)
+    material_id: Identifier | None = None
 
 
 class ReviewInput(ContractModel):
     approved: bool
     expected_updated_at: Timestamp
     note: Question
+
+
+class ProposeInput(ContractModel):
+    material_id: Identifier
+    expected_snapshot_id: Identifier
+
+
+class ChangeInput(ContractModel):
+    reason: Question | None = None
+    expected_snapshot_id: Identifier | None = None
 
 
 _ERRORS = {
@@ -137,6 +148,7 @@ def create_api(lifespan_factory=open_service):
             "status": "ready", "mode": service.mode, "governance": service.governance_mode,
             "model": "Fake LLM · ExtractiveDemoModel" if service.mode == "offline" else "ModelScope · Qwen/Qwen3.5-35B-A3B",
             "quota": service.quota.info() if service.quota is not None else None,
+            "active_snapshot_id": service.catalog_ids[0] if service.release_plan else None,
         }
 
     @api.get("/identities")
@@ -159,7 +171,7 @@ def create_api(lifespan_factory=open_service):
     @api.get("/snapshots")
     def snapshots(actor: Actor, service: Service, as_of: Timestamp, project_id: Identifier | None = None):
         return [service.snapshot_info(actor, sid, as_of=as_of, project_id=project_id)
-                for sid in service.application.snapshots]
+                for sid in service.catalog_ids]
 
     @api.post("/sessions", status_code=201)
     def create_session(body: SessionInput, actor: Actor, service: Service):
@@ -202,8 +214,8 @@ def create_api(lifespan_factory=open_service):
     def evidence(session_id: Identifier, trace_id: Identifier, evidence_id: Identifier, actor: Actor, service: Service):
         session = service.session(actor, session_id)
         item = service.get_evidence(actor, session_id=session_id, trace_id=trace_id, evidence_id=evidence_id)
-        record = service.knowledge_record(actor, session.snapshot_id, item.knowledge_id)
         answer = service.answer(actor, session_id, trace_id)
+        record = service.knowledge_record(actor, answer.snapshot_id, item.knowledge_id)
         return {
             **item.model_dump(mode="json"), "title": record.title,
             "effective_from": record.effective_from, "effective_to": record.effective_to,
@@ -225,6 +237,11 @@ def create_api(lifespan_factory=open_service):
         rows = service.get_version_history(actor, snapshot_id=snapshot_id, knowledge_id=knowledge_id)
         ids = {item.knowledge_id for item in rows}
         return [public_record(item, ids, detail=True) for item in rows]
+
+    @api.get("/knowledge/{snapshot_id}/{knowledge_id}/chunks")
+    def chunks(snapshot_id: Identifier, knowledge_id: Identifier, actor: Actor, service: Service):
+        service.knowledge_record(actor, snapshot_id, knowledge_id)
+        return service.application.knowledge.repository.list_chunks(knowledge_id, snapshot_id=snapshot_id)
 
     @api.post("/sessions/{session_id}/feedback", status_code=201)
     def submit_feedback(session_id: Identifier, body: FeedbackInput, actor: Actor, service: Service):
@@ -253,6 +270,12 @@ def create_api(lifespan_factory=open_service):
                 evidence_uris=tuple(dict.fromkeys(source.source_uri for source in sources)),
                 status=FeedbackStatus.SUBMITTED, created_at=now, updated_at=now,
             )
+            if service.release_plan:
+                return service.submit_real_feedback(
+                    actor, session, answer, record, body.evidence_ids, body.category, body.material_id,
+                )
+            if body.material_id:
+                raise ValueError()
             visible_evidence = tuple(answer.evidence.values())
             snapshot = session.snapshot_id
             knowledge_ids = tuple(dict.fromkeys(item.knowledge_id for item in visible_evidence))
@@ -276,6 +299,8 @@ def create_api(lifespan_factory=open_service):
     @api.get("/feedback/mine")
     def own_feedback(actor: Actor, service: Service):
         service.governance_service(actor)
+        if service.release_plan:
+            return service.governance.list_feedback(actor)
         if service.governance_reader is None:
             raise GovernanceUnavailable()
         return service.governance_reader.own(actor)
@@ -289,6 +314,8 @@ def create_api(lifespan_factory=open_service):
     @api.get("/approvals")
     def approvals(actor: Actor, service: Service):
         service.governance_service(actor, review=True)
+        if service.release_plan:
+            return service.real_queue(actor)
         if service.governance_reader is None:
             raise GovernanceUnavailable()
         confirmations = service.confirmations(actor)
@@ -302,6 +329,8 @@ def create_api(lifespan_factory=open_service):
     @api.post("/approvals/{feedback_id}")
     def review(feedback_id: Identifier, body: ReviewInput, actor: Actor, service: Service):
         governance = service.governance_service(actor, review=True)
+        if service.release_plan:
+            return governance.review(feedback_id, actor=actor, reviewed_at=datetime.now(UTC), **body.model_dump())
         if service.governance_reader is None:
             raise GovernanceUnavailable()
         context = service.governance_reader.review_context(feedback_id, actor)
@@ -314,6 +343,35 @@ def create_api(lifespan_factory=open_service):
     @api.get("/regression/{report_id}")
     def regression(report_id: Identifier, actor: Actor, service: Service):
         return service.get_regression_result(actor, report_id=report_id)
+
+    @api.get("/feedback/support-material")
+    def support_material(actor: Actor, service: Service):
+        if not service.release_plan:
+            raise GovernanceUnavailable()
+        return service.release_plan.material(actor)
+
+    @api.post("/feedback/{feedback_id}/proposal", status_code=201)
+    def propose(feedback_id: Identifier, body: ProposeInput, actor: Actor, service: Service):
+        governance = service.governance_service(actor, review=True)
+        if not service.release_plan:
+            raise GovernanceUnavailable()
+        detail = governance.feedback_detail(feedback_id, actor=actor)
+        versions = service.release_plan.proposal(actor, detail, body.material_id)
+        return governance.propose(feedback_id, actor=actor, expected_snapshot_id=body.expected_snapshot_id,
+                                  proposed_versions=versions)
+
+    @api.get("/feedback/details/{feedback_id}")
+    def feedback_detail(feedback_id: Identifier, actor: Actor, service: Service):
+        if not service.release_plan:
+            raise GovernanceUnavailable()
+        detail = service.governance_service(actor).feedback_detail(feedback_id, actor=actor)
+        return {key: value for key, value in detail.items() if key != "session_id"}
+
+    @api.post("/changes/{change_id}/{action}")
+    def change(change_id: Identifier, action: Literal[
+        "review_approve", "review_reject", "prepare", "validate", "publish", "rollback", "reopen"
+    ], body: ChangeInput, actor: Actor, service: Service):
+        return service.change_action(actor, change_id, action, **body.model_dump())
 
     @api.get("/evaluation")
     def evaluation(actor: Actor, service: Service):

@@ -47,16 +47,16 @@ class SQLiteSnapshotRelease:
             raise BackendError("candidate build failed; see the saved regression report")
         return candidate
 
-    def activate(self, *, actor, change):
+    def activate(self, *, actor, change, reason=None):
         service = self.governance
         with service.store.transaction(write=True) as db:
             current, raw = service._change(db, change.change_id)
             service._govern(actor, raw["project_id"], release=True)
             if change != current:
                 raise WriteConflict("publication record is stale")
-            return self._activate(db, actor, current, raw)[0]
+            return self._activate(db, actor, current, raw, reason=reason)[0]
 
-    def _activate(self, db, actor, change, raw):
+    def _activate(self, db, actor, change, raw, *, reason=None):
         service = self.governance
         if change.status != P.VALIDATED or db.active() != change.base_snapshot_id:
             raise WriteConflict("publication requires a validated change against the serving snapshot")
@@ -81,7 +81,7 @@ class SQLiteSnapshotRelease:
             event = db.audit(
                 "published", actor, raw["project_id"], change_id=change.change_id, feedback_id=change.feedback_id,
                 previous_snapshot_id=change.base_snapshot_id, snapshot_id=candidate,
-                report_id=change.regression_report_id,
+                report_id=change.regression_report_id, reason=reason,
             )
             outcome = updated(change, status=P.PUBLISHED, audit_event_id=event)
             service._save_change(db, outcome, raw)

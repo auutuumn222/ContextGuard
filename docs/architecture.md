@@ -28,7 +28,7 @@ flowchart LR
 | `evaluation` 与 `data` | 样本、快照、评测和结果分析 | 已实现，Phase 2.0 已连接三种基线 |
 | `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | Phase 2.4 已接入完整 Runtime 和 Evidence Engine |
 | `feedback` | 人工纠错、审批、回归、发布与回退 | Phase 3A 已独立完成真实模型闭环 |
-| `app` | FastAPI 和 Streamlit Demo | Phase 3B 已独立完成，真实治理接线待 Phase 4 |
+| `app` | FastAPI 和 Streamlit Demo | Phase 4 调用真实治理与当前正式快照 |
 
 ## 请求与证据流
 
@@ -47,3 +47,9 @@ flowchart LR
 模型从允许集合提议动作，Runtime 校验约束再执行。检索使用绑定快照、项目和角色 ACL 的候选集。Evidence Engine 复核真实分块，评估充分性及冲突，构建签发的上下文。Runtime 将实际签发消息交给模型，再用同一个上下文核验候选答案。补检、澄清、确认、修复和结束由当前状态及运行预算决定。
 
 评测端投影三种基线和完整 Harness 的返回。动作、冲突判断、生成、修复和核验共用模型预算。端到端、检索、模型和编排耗时分开报告。Phase 3 的 FastAPI 接收可信身份后调用公共服务，Streamlit 通过 API 读取业务状态和脱敏资料。
+
+## Phase 4 快照切换
+
+Web 对话拥有一个服务端会话 ID，每轮读取治理库中的当前正式快照并固定其 SQLite、Dense 和 Sparse 工件。构建和回归在候选独立目录执行。审批、校验、回归报告关联和活动指针的比较交换由治理库维护。索引与 SQLite 工件经过校验后才允许提交指针，跨文件系统没有分布式事务。已受理的请求持有旧工件租约，读取访问按原答复快照复核。释放租约前先等待 Runtime 工作者关闭。
+
+Streamlit 的身份切换保留各模拟身份独立的对话。服务端不会将旧答复当作新规则。待确认事项由可信 Runtime 结果登记，反馈和发布均保存在独立工作区。

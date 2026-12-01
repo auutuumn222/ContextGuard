@@ -66,6 +66,13 @@ class InMemorySessionStore:
                 check_identity(state.identity, identity)
             return state
 
+    def remove(self, identity: UserContext) -> None:
+        with self._lock:
+            state = self._states.get(identity.session_id)
+            if state is not None:
+                check_identity(state.identity, identity)
+                del self._states[identity.session_id]
+
     def save(self, state: SessionState, *, previous: SessionState | None) -> None:
         with self._lock:
             current = self._states.get(state.session_id)
