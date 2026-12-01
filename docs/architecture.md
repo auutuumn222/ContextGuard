@@ -1,0 +1,41 @@
+# 总体架构
+
+ContextGuard 的 V1 面向动态、多项目团队。服务端负责项目与角色授权、知识快照和证据资格。LLM 负责在约束内理解问题和组织回答。
+
+```mermaid
+flowchart LR
+    UI[Streamlit] --> API[FastAPI 和服务端身份]
+    API --> Runner[Agent Runner]
+    Runner --> Policy[Permission Policy]
+    Policy --> Repo[知识快照和 ACL]
+    Policy --> Retriever[Retriever]
+    Retriever --> Index[受限关键词和向量检索]
+    Retriever --> Runner
+    Runner --> Models[LLM Provider]
+    Runner --> Trace[JSONL Trace]
+    API --> Feedback[反馈、审批和回退]
+    Feedback --> Repo
+    Evaluation[Benchmark 与 Evaluation] --> Runner
+```
+
+| 模块 | 职责 | 当前状态 |
+| --- | --- | --- |
+| `contracts` | 数据契约、错误语义、模块接口 | 已实现 |
+| `models` | OpenAI-compatible 文本补全和离线 Fake LLM | 已实现 |
+| `observability` | 可观察事件的 JSONL 写入与读取 | 已实现 |
+| `knowledge` | SQLite、文档接入、ACL、版本链、快照 | Phase 1A |
+| `retrieval` 与 `baselines` | 基于核准范围的 BM25、Qdrant、Embedding、RRF 和基线 | Phase 1B |
+| `evaluation` 与 `data` | 样本、快照、评测和结果分析 | Phase 1C |
+| `harness` 与 `tools` | 有限步数编排、上下文、多轮状态和证据工具 | 后续阶段 |
+| `feedback` | 人工纠错、审批、回归、发布与回退 | 后续阶段 |
+| `app` | FastAPI 和 Streamlit Demo | 后续阶段 |
+
+## 请求与证据流
+
+1. API 解析认证信息并构造 `UserContext`。用户问题、会话文本或 LLM 输出中的项目名只作为建议。
+2. Agent 绑定查询时间与知识快照。权限策略核准项目范围，并在快照内筛选满足角色 ACL 的知识版本。
+3. Retriever 在候选版本 ID 内运行关键词与向量检索，应用时间与状态规则，再排序并返回证据与安全汇总。
+4. Agent 在固定步数内迭代，按需澄清、补检索和确认冲突。正式答案引用支持其结论的合格来源。
+5. Trace 保存步骤结果和标记。反馈流程通过独立审批更新知识，后续回归使用固定快照比较。
+
+SQLite 将保存结构化知识与流程状态。Qdrant 本地模式、BM25 和 BGE 小模型面向 CPU 可运行的方案。向量及关键词索引应以快照标识对齐。完整编排采用项目内的轻量接口。

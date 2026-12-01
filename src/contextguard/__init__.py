@@ -1,0 +1,1 @@
+"""ContextGuard knowledge agent harness."""
