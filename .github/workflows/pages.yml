@@ -1,0 +1,77 @@
+name: Deploy ContextGuard Showcase
+
+on:
+  workflow_dispatch:
+    inputs:
+      public_release_approved:
+        description: "I have confirmed repository Pages eligibility and permission to publish the reviewed showcase."
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: contextguard-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && inputs.public_release_approved
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: site/
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - name: Stage reviewed static assets
+        shell: bash
+        run: |
+          files=(
+            index.html
+            assets/css/site.css
+            assets/js/architecture.js
+            assets/js/site.js
+            assets/data/metrics.json
+            assets/data/replays.json
+            assets/images/mark.svg
+            assets/images/chevron.svg
+            assets/images/chat.webp
+            assets/images/evidence.webp
+            assets/images/trace.webp
+            assets/images/knowledge.webp
+            assets/images/feedback.webp
+            assets/images/gate.webp
+            assets/images/published.webp
+            assets/images/rollback.webp
+            assets/images/evaluation.webp
+          )
+          for file in "${files[@]}"; do
+            test -f "site/$file" && test ! -L "site/$file" || exit 1
+            install -D -m 644 "site/$file" "${RUNNER_TEMP}/contextguard-pages/$file"
+          done
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/contextguard-pages
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

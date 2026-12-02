@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ContextGuard 是面向动态多项目团队的可信知识问答与持续知识治理系统。体验 V1 的真实运行回放与更新闭环。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ContextGuard · Trustworthy Knowledge Agent Harness</title>
+  <link rel="icon" href="./assets/images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script type="module" src="./assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="#top"><img src="./assets/images/mark.svg" width="30" height="30" alt="">ContextGuard</a>
+      <nav aria-label="主导航">
+        <a href="#demo">交互演示</a><a href="#architecture">架构</a><a href="#gallery">工作台</a><a href="#results">验证结果</a><a href="#setup">本地运行</a>
+      </nav>
+      <a class="button small outline" href="https://github.com/auutuumn222/ContextGuard">GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span class="version">V1.0</span> Trustworthy Knowledge Agent Harness</p>
+        <h1 id="hero-title">ContextGuard</h1>
+        <p class="hero-line">让团队知识有据可查，<br>让规则变更有序生效。</p>
+        <p class="hero-description">面向动态多项目团队的可信知识问答与持续知识治理系统。</p>
+        <div class="actions">
+          <a class="button primary" href="#demo">Try Demo</a>
+          <a class="button outline" href="#architecture">View Architecture</a>
+          <a class="button text-button" href="https://github.com/auutuumn222/ContextGuard">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-header"><span><span class="status-dot"></span> KNOWLEDGE RELEASE</span><span>V1.0 / 合成业务</span></div>
+        <div class="panel-body">
+          <p>商家增长 · 单店首单补贴</p>
+          <div class="release-series" aria-label="补贴由 120 元发布至 150 元，回退至 120 元">
+            <div class="release-point"><span>初始规则</span><strong>120<small> 元</small></strong><code>m_subsidy-v1</code></div>
+            <div class="release-point active"><span>正式发布</span><strong>150<small> 元</small></strong><code>m_subsidy-v2</code></div>
+            <div class="release-point"><span>受控回退</span><strong>120<small> 元</small></strong><code>m_subsidy-v1</code></div>
+          </div>
+        </div>
+        <div class="panel-footer"><span>Phase 4 浏览器验收</span><a href="#demo" data-open-demo="evolution">体验知识更新</a></div>
+      </div>
+      <ul class="capabilities" aria-label="核心能力"><li>项目与 ACL 隔离</li><li>时态与版本</li><li>动态 Agent 编排</li><li>证据与核验</li><li>反馈与审批</li><li>回归与回退</li></ul>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Agent Workbench</p>
+          <h2 id="demo-title">体验一次可信问答</h2>
+          <p>选择预设场景，检查 Agent 的答复、证据和动作。页面内的操作只影响本次演示。</p>
+        </div>
+        <div id="demo-app" class="workbench" aria-label="ContextGuard 交互工作台" aria-busy="true">
+          <p class="loading">正在读取演示数据…</p>
+        </div>
+        <noscript><p>启用 JavaScript 后可使用交互演示、架构图和截图画廊。</p></noscript>
+      </div>
+    </section>
+
+    <section class="section wrap" id="capabilities" aria-labelledby="cap-title">
+      <div class="section-heading">
+        <p class="kicker">Design Principles</p>
+        <h2 id="cap-title">从搜到材料，到给出可核验的答复</h2>
+        <p>以常见的相似度检索与生成流程为参照。下表描述机制差异，正式性能对比待 Benchmark。</p>
+      </div>
+      <div class="comparison" role="table" aria-label="问答机制对比">
+        <div class="comparison-row comparison-head" role="row"><span role="columnheader">现场问题</span><span role="columnheader">普通 RAG</span><span role="columnheader">ContextGuard</span></div>
+        <div class="comparison-row" role="row"><strong role="rowheader">两个项目都说「补贴」</strong><span role="cell">相似术语可能让不同项目的片段排在一起。</span><span role="cell">先校验项目与角色。项目歧义时，Agent 暂停并请求澄清。</span></div>
+        <div class="comparison-row" role="row"><strong role="rowheader">旧文件还写着 120 元</strong><span role="cell">按相关性排序时，新旧文件都可能排在前面。</span><span role="cell">知识快照与业务时点共同决定版本资格。</span></div>
+        <div class="comparison-row" role="row"><strong role="rowheader">引用真实，结论仍可能没依据</strong><span role="cell">命中谈申报流程的段落，仍缺少补贴金额的依据。</span><span role="cell">在实际提供给模型的证据中检查引文和主张的支持关系。</span></div>
+        <div class="comparison-row" role="row"><strong role="rowheader">有人建议把金额改为 150 元</strong><span role="cell">直接覆盖会让未确认的材料进入检索，也削弱版本追溯。</span><span role="cell">反馈关联原答复及修订材料，由知识负责人审批后构建独立候选。</span></div>
+        <div class="comparison-row" role="row"><strong role="rowheader">改对一题，还要检查影响范围</strong><span role="cell">单独验证新规则，可能漏掉历史查询与其他项目。</span><span role="cell">回归覆盖更新前后、历史与无关项目。门禁通过后切换指针，并可受控回退。</span></div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">System Architecture</p>
+          <h2 id="arch-title">从可信身份到可追溯回答</h2>
+          <p>点击架构模块，查看职责、输入、输出和它处理的问题。</p>
+        </div>
+        <div id="architecture-app" class="architecture"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <p class="kicker">Product Gallery</p>
+        <h2 id="gallery-title">V1 工作台实录</h2>
+        <p>来自 Phase 4 的真实 Edge 浏览器验收。截图经裁剪与脱敏，点击可放大。</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">Validation</p>
+          <h2 id="results-title">V1 验证结果</h2>
+          <p>合成数据规模、离线工程验收与真实模型闭环分别记录。</p>
+        </div>
+        <div id="metrics" aria-busy="true"><p class="loading">正在读取验证指标…</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap setup" id="setup" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <p class="kicker">Run Locally</p>
+        <h2 id="setup-title">在本机运行完整 Agent</h2>
+        <p>完整问答使用本地 Streamlit + FastAPI 工作台、CPU BGE、SQLite 和 Qdrant，并由服务端调用 ModelScope。源码仓库为 Private，克隆和文档访问需要仓库权限。</p>
+      </div>
+      <div class="setup-grid">
+        <article class="setup-card"><h3>获取项目与依赖</h3><p>准备 Python 3.12 和 uv，在 PowerShell 中执行。</p>
+          <pre><code>git clone https://github.com/auutuumn222/ContextGuard.git
+cd ContextGuard
+uv sync --locked --extra retrieval --extra embedding --extra web
+Copy-Item .env.example .env</code></pre></article>
+        <article class="setup-card"><h3>启动工作台</h3><p>在本机 <code>.env</code> 设置自己的 ModelScope <code>CONTEXTGUARD_LLM_API_KEY</code>，按模板配置服务地址和模型。启动后打开 <code>http://127.0.0.1:8501</code>。</p>
+          <pre><code>.\scripts\web\start_demo.ps1 -Workspace web-demo-my-release</code></pre></article>
+        <article class="setup-card"><h3>使用 CLI</h3><p>多个进程使用各自的工作区。首次构建索引需要已有 BGE 缓存或下载模型。</p>
+          <pre><code>uv run --locked --extra retrieval --extra embedding --env-file .env python scripts/run_agent.py --identity manager --workspace results/demo-live</code></pre></article>
+      </div>
+      <div class="actions docs-links">
+        <a class="button outline" href="https://github.com/auutuumn222/ContextGuard#web-demo">项目 README</a>
+        <a class="button outline" href="https://github.com/auutuumn222/ContextGuard/blob/v1.0.0/docs/demo_guide.md">本地演示指南</a>
+        <a class="button outline" href="https://github.com/auutuumn222/ContextGuard/blob/v1.0.0/docs/phase4_v1_release.md">Phase 4 验收</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><a class="brand" href="#top"><img src="./assets/images/mark.svg" width="30" height="30" alt="">ContextGuard</a><span>V1.0 · Trustworthy Knowledge Agent Harness</span><a href="https://github.com/auutuumn222/ContextGuard">GitHub</a></div></footer>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title"></h2><form method="dialog"><button class="button outline small" type="submit" autofocus>关闭</button></form></div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

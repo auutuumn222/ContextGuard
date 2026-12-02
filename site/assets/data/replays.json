@@ -1,0 +1,433 @@
+{
+  "turns": {
+    "initial": {
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为120元。",
+      "status": "answered",
+      "traceId": "24b7d648",
+      "trace": [
+        {
+          "step": 6,
+          "label": "确认项目范围",
+          "event": "explicit_project"
+        },
+        {
+          "step": 11,
+          "label": "授权检索动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 12,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 18,
+          "label": "评估证据",
+          "event": "evidence_assessed"
+        },
+        {
+          "step": 23,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 26,
+          "label": "核验回答及引文",
+          "event": "verified"
+        },
+        {
+          "step": 34,
+          "label": "返回回答",
+          "event": "answered"
+        }
+      ],
+      "sources": [
+        "v1"
+      ],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "pending": {
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为120元。",
+      "status": "answered",
+      "traceId": "f9a653b5",
+      "trace": [
+        {
+          "step": 11,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 25,
+          "label": "核验回答及引文",
+          "event": "verified"
+        }
+      ],
+      "sources": [
+        "v1"
+      ],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "clarification": {
+      "question": "补贴是多少？",
+      "answer": "请确认要查询哪个项目（达人营销、商家增长、用户增长），或说明你要查全局规则。",
+      "status": "needs_clarification",
+      "traceId": "eff7552f",
+      "trace": [
+        {
+          "step": 6,
+          "label": "发现项目歧义",
+          "event": "ambiguous_project"
+        },
+        {
+          "step": 10,
+          "label": "授权澄清动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 13,
+          "label": "请求补充项目",
+          "event": "clarification_required"
+        }
+      ],
+      "sources": [],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "clarified": {
+      "question": "商家增长项目的单店首单补贴。",
+      "answer": "商家增长项目的单店首单补贴为120元。",
+      "status": "answered",
+      "traceId": "08da641d",
+      "trace": [
+        {
+          "step": 6,
+          "label": "确认项目范围",
+          "event": "explicit_project"
+        },
+        {
+          "step": 11,
+          "label": "授权检索动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 12,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 18,
+          "label": "评估证据",
+          "event": "evidence_assessed"
+        },
+        {
+          "step": 23,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 26,
+          "label": "核验回答及引文",
+          "event": "verified"
+        },
+        {
+          "step": 34,
+          "label": "返回回答",
+          "event": "answered"
+        }
+      ],
+      "sources": [
+        "v1"
+      ],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "published": {
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为150元。",
+      "status": "answered",
+      "traceId": "a0607c9f",
+      "trace": [
+        {
+          "step": 2,
+          "label": "侦测到快照切换",
+          "event": "snapshot_changed"
+        },
+        {
+          "step": 5,
+          "label": "拦截无效动作",
+          "event": "invalid_action"
+        },
+        {
+          "step": 14,
+          "label": "授权检索动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 15,
+          "label": "从新快照检索",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 26,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 29,
+          "label": "核验回答及引文",
+          "event": "verified"
+        },
+        {
+          "step": 37,
+          "label": "返回回答",
+          "event": "answered"
+        }
+      ],
+      "sources": [
+        "v2a",
+        "v2b"
+      ],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "historical": {
+      "question": "商家增长项目在 2026-07-13 当时，单店首单补贴是多少元？",
+      "answer": "在2026-07-13，商家增长项目的单店首单补贴为120元。",
+      "status": "answered",
+      "traceId": "c1d7dbaf",
+      "trace": [
+        {
+          "step": 6,
+          "label": "确认项目范围",
+          "event": "explicit_project"
+        },
+        {
+          "step": 11,
+          "label": "授权检索动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 12,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 18,
+          "label": "评估证据",
+          "event": "evidence_assessed"
+        },
+        {
+          "step": 23,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 26,
+          "label": "核验回答及引文",
+          "event": "verified"
+        },
+        {
+          "step": 34,
+          "label": "返回回答",
+          "event": "answered"
+        }
+      ],
+      "sources": [
+        "v1-history"
+      ],
+      "asOf": "2026-07-13 09:00 +08:00"
+    },
+    "historicalFailed": {
+      "question": "商家增长项目在 2026-07-13 当时，单店首单补贴是多少元？",
+      "answer": "原会话返回证据不足。相同业务时点和快照下，旧版分块已进入上下文。",
+      "status": "insufficient_evidence",
+      "traceId": "cb4d884e",
+      "trace": [
+        {
+          "step": 11,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 22,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 25,
+          "label": "核验判定证据不足",
+          "event": "insufficient_evidence"
+        },
+        {
+          "step": 34,
+          "label": "结束本轮",
+          "event": "answer_unverified"
+        }
+      ],
+      "sources": [],
+      "asOf": "2026-07-13 09:00 +08:00",
+      "summary": true
+    },
+    "coupon": {
+      "question": "用户增长项目的首购券面额是多少元？",
+      "answer": "用户增长项目的首购券面额为20元。",
+      "status": "answered",
+      "traceId": "51469b80",
+      "trace": [
+        {
+          "step": 6,
+          "label": "确认项目范围",
+          "event": "explicit_project"
+        },
+        {
+          "step": 11,
+          "label": "授权检索动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 12,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 18,
+          "label": "评估证据",
+          "event": "evidence_assessed"
+        },
+        {
+          "step": 23,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 26,
+          "label": "核验回答及引文",
+          "event": "verified"
+        },
+        {
+          "step": 34,
+          "label": "返回回答",
+          "event": "answered"
+        }
+      ],
+      "sources": [],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "rollback": {
+      "question": "商家增长项目中，新商家完成首单后，单店首单补贴是多少元？",
+      "answer": "在商家增长项目中，新商家完成首单后，单店首单补贴为120元。",
+      "status": "answered",
+      "traceId": "bf6a343b",
+      "trace": [
+        {
+          "step": 6,
+          "label": "确认项目范围",
+          "event": "explicit_project"
+        },
+        {
+          "step": 11,
+          "label": "授权检索动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 12,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 18,
+          "label": "评估证据",
+          "event": "evidence_assessed"
+        },
+        {
+          "step": 23,
+          "label": "构建受限上下文",
+          "event": "context_budget"
+        },
+        {
+          "step": 26,
+          "label": "核验回答及引文",
+          "event": "verified"
+        },
+        {
+          "step": 34,
+          "label": "返回回答",
+          "event": "answered"
+        }
+      ],
+      "sources": [
+        "v1"
+      ],
+      "asOf": "2026-07-20 09:00 +08:00"
+    },
+    "conflict": {
+      "question": "达人营销项目常规合作账号的近月有效内容门槛是什么？",
+      "answer": "检测到规则冲突。",
+      "status": "needs_confirmation",
+      "traceId": "7e034c2a",
+      "trace": [
+        {
+          "step": 13,
+          "label": "检索授权候选",
+          "event": "tool_succeeded"
+        },
+        {
+          "step": 19,
+          "label": "评估冲突证据",
+          "event": "evidence_assessed"
+        },
+        {
+          "step": 23,
+          "label": "授权人工确认动作",
+          "event": "action_authorized"
+        },
+        {
+          "step": 26,
+          "label": "返回待确认",
+          "event": "knowledge_conflict"
+        }
+      ],
+      "sources": [],
+      "asOf": "2026-07-20 09:00 +08:00"
+    }
+  },
+  "sources": {
+    "v1": {
+      "id": "m_subsidy-v1",
+      "excerpt": "单店首单补贴：120元。业务发生时由当班人员核验材料，并在相应工作记录中留档。",
+      "evidenceId": "ev-c335a3b3",
+      "effective": "2026-04-01 09:00 +08:00 起 · 当时的正式快照"
+    },
+    "v2a": {
+      "id": "m_subsidy-v2",
+      "excerpt": "新商家首单补贴｜revision_notice｜v2",
+      "evidenceId": "ev-e3d5fa86",
+      "effective": "2026-07-14 09:00 +08:00 起 · 发布后的快照"
+    },
+    "v2b": {
+      "id": "m_subsidy-v2",
+      "excerpt": "单店首单补贴：150元。按通知所载生效时间执行，跨期工单按照业务发生时点比对。",
+      "evidenceId": "ev-b3020753",
+      "effective": "2026-07-14 09:00 +08:00 起 · 发布后的快照"
+    },
+    "v1-history": {
+      "id": "m_subsidy-v1",
+      "excerpt": "单店首单补贴：120元。业务发生时由当班人员核验材料，并在相应工作记录中留档。",
+      "evidenceId": "ev-c335a3b3",
+      "effective": "2026-04-01 09:00 至 2026-07-14 09:00（+08:00，结束时点不含）"
+    }
+  },
+  "permission": {
+    "other_project": 403,
+    "evidence": 404,
+    "trace": 404,
+    "feedback": 403,
+    "review_approve": 403,
+    "publish": 403,
+    "rollback": 403
+  },
+  "conflict": {
+    "item": "19a38f8b",
+    "state": "未解决",
+    "linkedEvidence": 5
+  }
+}

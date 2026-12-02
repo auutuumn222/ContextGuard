@@ -8,6 +8,16 @@ ContextGuard 面向同时维护多个项目的产品与运营团队。目标是�
 
 Phase 4 将真实知识治理接入 Web 工作台。发布与回退通过同一后端生效，原有对话在下一轮使用当前正式快照。`v0.9.0-alpha` 保留为 Phase 4 集成前归档。发布结果和验收范围见 [Phase 4 验收报告](docs/phase4_v1_release.md)。
 
+## 项目展示站
+
+Phase 4.1 的静态展示站位于 `site/`，提供交互架构、六个预设演示、真实工作台截图和 V1 验证结果。问答使用已审查的运行记录，知识更新按钮驱动浏览器内的流程演示。完整 Agent 的启动方式见下方 Web Demo。
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+打开 [本地展示站](http://127.0.0.1:8000/)。GitHub Pages 尚未启用，部署条件、数据来源和审查范围见 [Phase 4.1 交付记录](docs/phase4_1_pages.md)。
+
 ## 架构与技术栈
 
 ```mermaid

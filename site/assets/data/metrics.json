@@ -1,0 +1,21 @@
+{
+  "data": [
+    {"label":"合成业务文档","value":60},
+    {"label":"评测题目","value":120}
+  ],
+  "splits": [
+    {"label":"开发集","value":40},
+    {"label":"固定测试集","value":60},
+    {"label":"更新回归集","value":20}
+  ],
+  "validation": [
+    {"label":"工程测试通过","value":209,"note":"Phase 4 离线套件 · 0 失败、0 跳过"},
+    {"label":"V1 工程发布条件通过","value":17,"note":"Phase 4.1 任务提供的验收口径"},
+    {"label":"统一评测方法","value":4,"note":"Direct LLM / Vanilla RAG / Metadata-aware RAG / ContextGuard"}
+  ],
+  "gates": {
+    "first":{"passed":4,"total":5,"checks":11,"report":"8c470769","summary":"新版补贴题两次未通过答案核验，最后返回证据不足。正式指针留在旧版。"},
+    "second":{"passed":5,"total":5,"checks":11,"report":"314fa7a1","summary":"重新审批后，沿用同一修订材料、五道题、评分和门禁，候选获准发布。"}
+  },
+  "benchmark":{"status":"待运行","note":"全开发集、固定测试集和完整更新回归尚未执行。现有真实结果来自特定场景和一个四方法开发 Pilot。"}
+}
