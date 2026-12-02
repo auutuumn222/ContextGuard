@@ -31,8 +31,6 @@ Edge 验收覆盖 1440×1050 桌面和 393×852 触控视口。检查了主导�
 
 ## GitHub Pages 状态
 
-- 远端验证仓库为 Private，默认分支为 `main`。`has_pages=false`，Pages 查询返回 404，暂无发布源与网站。Actions 已开启并允许所有 Actions，默认工作流 Token 权限为只读。
-- 当前登录的只读用户接口未返回账号计划，私有仓库的 Pages 资格待在 GitHub 账户计划或仓库 Pages 设置中确认。[GitHub Pages 的方案与可见性规则](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- 项目所有者已将仓库切换为 Public，满足公开仓库的 Pages 资格。默认分支为 `main`，Actions 已开启。[GitHub Pages 的方案与可见性规则](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [官方 Pages 工作流](../.github/workflows/pages.yml) 仅接受 `main` 的手动触发且要求勾选发布授权确认。关闭自动启用 Pages。打包任务仅有 Contents 和 Pages 读权限，部署任务仅有 Pages 与 OIDC 写权限。
-- 待比赛允许公开本展示内容且已确认发布权限和 Pages 资格后，在仓库 Settings → Pages 将发布源设为 GitHub Actions，再运行 `Deploy ContextGuard Showcase`。以工作流输出的 URL 为准。默认预期路径为 `https://auutuumn222.github.io/ContextGuard/`，应实际打开并检查交互和资源。
-- 如果私有仓库的当前计划不具备 Pages 资格，可在获得公开授权后建立独立的公开展示仓库。只同步已审查的静态白名单和展示部署工作流，保留原源码仓库为 Private。
+- 获得公开发布授权后，在仓库 Settings → Pages 将发布源设为 GitHub Actions，再运行 `Deploy ContextGuard Showcase`。验证 [在线展示站](https://auutuumn222.github.io/ContextGuard/) 的交互与资源加载。

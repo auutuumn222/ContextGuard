@@ -16,7 +16,7 @@ Phase 4.1 的静态展示站位于 `site/`，提供交互架构、六个预设�
 python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-打开 [本地展示站](http://127.0.0.1:8000/)。GitHub Pages 尚未启用，部署条件、数据来源和审查范围见 [Phase 4.1 交付记录](docs/phase4_1_pages.md)。
+打开 [在线展示站](https://auutuumn222.github.io/ContextGuard/) 或 [本地展示站](http://127.0.0.1:8000/)。数据来源、审查范围和部署方式见 [Phase 4.1 交付记录](docs/phase4_1_pages.md)。
 
 ## 架构与技术栈
 
